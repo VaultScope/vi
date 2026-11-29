@@ -1,0 +1,28 @@
+{
+  "name": "vaulty",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@discordjs/core": "^2.7.0",
+    "@discordjs/rest": "^2.6.3",
+    "@hono/node-server": "^2.1.11",
+    "@types/chalk": "^0.4.31",
+    "chalk": "^6.0.1",
+    "discord.js": "^14.28.1",
+    "dotenv": "^18.0.10",
+    "hono": "^4.13.23"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}
