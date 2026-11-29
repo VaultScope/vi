@@ -37,6 +37,22 @@ http://localhost:3000/linked-role
 - Overview -> General Information -> Privileged Gateway Intents
 Enable all Intents
 
+2. Role Setup
+- Go to the discord server you want to make the Linked Role (make sure you have at least ManageRoles Permissions)
+- Go to Settings -> Roles
+- Create a Role and Enter its name
+- Go to the Links tab
+- Click "Add Requirement"
+- Choose Vaulty (or the name of your Bot)
+- Set the "Active Subscriptions" field to the minimum number required to obtain the role
+
+3. Connect the role
+- Click the Server Name dropdown menu
+- Click Linked Roles
+- Select the created role
+- You will be redirected to discord asking if youd like to authorize the App. 
+- Click Authorize
+- Role is now linked successfully if the subs_active parameter is more or equal to the requirement specificiation. 
 # Stuff
 ## Contact
 For any questions about this project, contact us at [opensource@vaultscope.de](mailto:opensource@vaultscope.de).
