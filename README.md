@@ -13,7 +13,25 @@ Vi is VaultScope's Discord bot. It answers questions about VaultScope in English
 | `/blog` | The five latest blog posts |
 | `/help` | Commands and links |
 
-Vi only reads public data (the storefront API, `vaultscope.de/docs-index.json` and the status page). It has no access to accounts, and it keeps no data.
+These commands read public data only: the storefront API, `vaultscope.de/docs-index.json` and the status page.
+
+### Account commands
+
+Members can connect their own VaultScope API key. Every reply below is visible only to that member.
+
+| Command | What it does | Key permission |
+|---|---|---|
+| `/connect` | Opens a private form for the API key, checks it with VaultScope and stores it encrypted | any (the key needs the **API** channel) |
+| `/permissions` | Shows the key's name, channels, expiry, what Vi can do with it, and every permission it has | any |
+| `/services [service]` | Your services with status, IP and renewal date; one service with **Start / Restart / Stop / Kill** buttons (restart, stop and kill ask for confirmation) | `services:read`, buttons need `services:power` |
+| `/invoices` | Your latest invoices and the open amount | `billing:read` |
+| `/disconnect` | Deletes Vi's copy of the key (revoke the key itself under Dashboard → API keys) | none |
+
+There are no ticket or ordering commands. VAMOS enforces each key's permissions on every request; Vi also warns when a key has more permissions than it needs (`services:read`, `services:power`, `billing:read`). Members create keys at [vaultscope.de/dashboard/api](https://vaultscope.de/dashboard/api).
+
+**How keys are stored.** Each key is encrypted with a hybrid post-quantum scheme: a fresh AES-256-GCM key per record, derived (HKDF-SHA-256) from an **ML-KEM-768** (NIST FIPS 203) shared secret and an ephemeral **X25519** exchange, so an attacker has to break both. The record is bound to the member's Discord user ID, so it cannot be moved to another member. Only the sealed record is written to `DATA_DIR/vi.sqlite`; the private keys come from `VI_KEYRING`. Keep `VI_KEYRING` out of the data volume and out of git: the data file alone is useless without it. Replacing the keyring makes every stored key unreadable, and members have to `/connect` again. If VaultScope stops accepting a key (revoked or expired), Vi deletes it.
+
+Each member may make 20 account calls a minute, so one person can't use up the bot's share of the API rate limit.
 
 ## Linked roles are not Vi's job
 
@@ -26,7 +44,7 @@ CAMOS "Check setup" verifies both.
 
 ## Requirements
 
-- Node.js 22 or newer
+- Node.js 24.7 or newer (ML-KEM and `node:sqlite` are built in)
 - The VaultScope Discord application's ID and bot token (the same token CAMOS has)
 
 ## Set-up
@@ -36,6 +54,7 @@ git clone https://github.com/VaultScope/vi.git
 cd vi
 npm install
 Copy-Item .env.example .env   # then fill in DISCORD_TOKEN and DISCORD_APP_ID
+npm run keygen                 # prints VI_KEYRING=...; add it to .env to turn on account commands
 ```
 
 Vi needs no privileged gateway intents. If the bot isn't on the server yet, invite it with the scopes `bot applications.commands`. Vi's commands need no permissions. The bot role still needs **Manage Roles** for VAMOS's role sync.
@@ -67,17 +86,20 @@ npm run build      # compile to dist/
 | `STATUS_PAGE_URL` | `https://status.vaultscope.de/status/vs` | Uptime Kuma status page |
 | `BLOG_API_URL` | `VAULTSCOPE_API_URL` | Where `/blog` reads posts, e.g. the public API when running against a local VAMOS without posts |
 | `DOCS_INDEX_URL` | `<VAULTSCOPE_SITE_URL>/docs-index.json` | Where `/docs` reads its index (links still use the site URL), e.g. `http://localhost:5173/docs-index.json` |
+| `VI_KEYRING` | unset | Keyring for stored API keys (`npm run keygen`). Unset: account commands reply that they are not set up |
+| `DATA_DIR` | `./data` (Docker: `/app/data`) | Where `vi.sqlite` with the sealed keys lives |
 | `PORT` | `3000` | `GET /health` for the container healthcheck |
 | `LOG_LEVEL` | `info` | `debug`, `info`, `warn`, `error` |
 
 ## Docker
 
 ```powershell
+docker compose run --rm vi node dist/keygen.js     # once: put the printed VI_KEYRING in .env
 docker compose up -d --build
 docker compose run --rm vi node dist/register.js   # register commands
 ```
 
-The health endpoint is published on `127.0.0.1:3005`. It returns 200 once the bot is connected to Discord.
+The health endpoint is published on `127.0.0.1:3005`. It returns 200 once the bot is connected to Discord. Sealed keys live in the `vi-data` volume.
 
 ## Contact
 

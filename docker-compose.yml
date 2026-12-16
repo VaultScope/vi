@@ -7,3 +7,9 @@ services:
     # Only the health endpoint listens; keep it on loopback.
     ports:
       - "127.0.0.1:3005:3000"
+    # Sealed API keys of members who used /connect. VI_KEYRING (in .env) is needed to read them.
+    volumes:
+      - vi-data:/app/data
+
+volumes:
+  vi-data:

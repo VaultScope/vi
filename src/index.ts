@@ -4,8 +4,14 @@ import { serve } from "@hono/node-server";
 import { Client, Events, GatewayIntentBits, MessageFlags, type Interaction } from "discord.js";
 import { Hono } from "hono";
 
+import { join } from "node:path";
+
+import { Account } from "./account/index.js";
+import { AccountApi } from "./account/api.js";
+import { parseKeyring } from "./account/seal.js";
+import { KeyStore } from "./account/store.js";
 import { COMMANDS_BY_NAME } from "./commands/index.js";
-import type { Context } from "./commands/types.js";
+import { commandOfCustomId, type Context } from "./commands/types.js";
 import { loadConfig, publicLinks } from "./config.js";
 import { DocsIndex } from "./docs/index.js";
 import { WARN_COLOR } from "./lib/embeds.js";
@@ -22,7 +28,12 @@ const ctx: Context = {
     links,
     api: new VaultScopePublic(links.apiUrl, links.statusPageUrl, {}, links.blogApiUrl),
     docs: new DocsIndex(links.docsIndexUrl),
+    account: config.VI_KEYRING
+        ? new Account(new KeyStore(join(config.DATA_DIR, "vi.sqlite"), parseKeyring(config.VI_KEYRING)), new AccountApi(links.apiUrl))
+        : undefined,
 };
+if (ctx.account) log.info("Account commands enabled (keys sealed with ML-KEM-768 + X25519)");
+else log.warn("VI_KEYRING is not set: account commands will reply that they are not set up");
 
 // Only the Guilds intent: slash commands need no message content or member data.
 const client = new Client({ intents: [GatewayIntentBits.Guilds] });
@@ -49,15 +60,18 @@ async function handle(interaction: Interaction): Promise<void> {
         }
         return;
     }
-    if (!interaction.isChatInputCommand()) return;
-    const command = COMMANDS_BY_NAME.get(interaction.commandName);
+    if (!interaction.isChatInputCommand() && !interaction.isButton() && !interaction.isModalSubmit()) return;
+    const name = interaction.isChatInputCommand() ? interaction.commandName : commandOfCustomId(interaction.customId);
+    const command = name ? COMMANDS_BY_NAME.get(name) : undefined;
     if (!command) return;
     const started = Date.now();
     try {
-        await command.execute(interaction, ctx);
-        log.debug(`/${interaction.commandName} answered in ${Date.now() - started} ms`);
+        if (interaction.isChatInputCommand()) await command.execute(interaction, ctx);
+        else if (interaction.isButton()) await command.button?.(interaction, ctx);
+        else await command.modal?.(interaction, ctx);
+        log.debug(`${name} interaction answered in ${Date.now() - started} ms`);
     } catch (error) {
-        log.error(`/${interaction.commandName} failed`, error);
+        log.error(`${name} interaction failed`, error);
         const reply = notice(`⚠️ ${t(langOf(interaction.locale)).unreachable}`, WARN_COLOR);
         try {
             if (interaction.deferred || interaction.replied) await interaction.editReply(reply);
@@ -91,6 +105,7 @@ function shutdown(signal: string): void {
     log.info(`${signal} received, shutting down`);
     clearInterval(docsTimer);
     server.close();
+    ctx.account?.store.close();
     void client.destroy().finally(() => process.exit(0));
 }
 process.once("SIGINT", () => shutdown("SIGINT"));

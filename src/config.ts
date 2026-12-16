@@ -40,6 +40,17 @@ const schema = z.object({
         .optional()
         .transform((s) => (s ? s : undefined))
         .pipe(z.url({ protocol: /^https?$/ }).optional()),
+    /**
+     * Keyring that seals members' API keys (ML-KEM-768 + X25519). Generate one with
+     * `npm run keygen`. Without it the account commands reply that they are not set up.
+     */
+    VI_KEYRING: z
+        .string()
+        .trim()
+        .optional()
+        .transform((s) => (s ? s : undefined)),
+    /** Where Vi keeps its SQLite file (connected keys, sealed). */
+    DATA_DIR: z.string().trim().min(1).default("./data"),
     PORT: z.coerce.number().int().min(1).max(65535).default(3000),
     LOG_LEVEL: z.enum(["debug", "info", "warn", "error"]).default("info"),
 });

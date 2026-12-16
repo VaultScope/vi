@@ -66,6 +66,30 @@ function linkButton(l: Link): ButtonBuilder {
     return b;
 }
 
+/** An interactive button: `id` is the custom ID the bot receives when it is clicked. */
+export interface Action {
+    id: string;
+    label: string;
+    style?: "primary" | "secondary" | "success" | "danger";
+    emoji?: string;
+}
+
+const STYLES = {
+    primary: ButtonStyle.Primary,
+    secondary: ButtonStyle.Secondary,
+    success: ButtonStyle.Success,
+    danger: ButtonStyle.Danger,
+} as const;
+
+function actionButton(a: Action): ButtonBuilder {
+    const b = new ButtonBuilder()
+        .setStyle(STYLES[a.style ?? "secondary"])
+        .setLabel(clip(a.label, 80))
+        .setCustomId(a.id.slice(0, 100));
+    if (a.emoji) b.setEmoji(a.emoji);
+    return b;
+}
+
 export class Card {
     readonly container: ContainerBuilder;
 
@@ -138,6 +162,22 @@ export class Card {
     buttons(links: Link[]): this {
         if (links.length) {
             this.container.addActionRowComponents(new ActionRowBuilder<ButtonBuilder>().addComponents(links.slice(0, 5).map(linkButton)));
+        }
+        return this;
+    }
+
+    /** Text with an interactive button on the right (custom ID, not a link). */
+    rowWithAction(content: string, button: Action): this {
+        this.container.addSectionComponents(
+            new SectionBuilder().addTextDisplayComponents(text(content, 600)).setButtonAccessory(actionButton(button)),
+        );
+        return this;
+    }
+
+    /** A row of up to 5 interactive buttons. */
+    actions(buttons: Action[]): this {
+        if (buttons.length) {
+            this.container.addActionRowComponents(new ActionRowBuilder<ButtonBuilder>().addComponents(buttons.slice(0, 5).map(actionButton)));
         }
         return this;
     }

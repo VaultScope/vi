@@ -106,7 +106,7 @@ export function blogReply(posts: readonly BlogPost[], lang: Lang, siteUrl: strin
 
 export function helpReply(lang: Lang, siteUrl: string, statusPageUrl: string): V2Reply {
     const s = t(lang);
-    const icons: Record<string, string> = { docs: "📘", products: "🛒", apps: "📦", games: "🎮", pricing: "💶", status: "📡", blog: "📰", help: "❓" };
+    const icons: Record<string, string> = { docs: "📘", products: "🛒", apps: "📦", games: "🎮", pricing: "💶", status: "📡", blog: "📰", help: "❓", connect: "🔑", permissions: "🛡️", services: "🖥️", invoices: "🧾", disconnect: "🔌" };
     const lines = Object.entries(s.helpCommands).map(([name, what]) => `${icons[name] ?? "•"} \`/${name}\` · ${what}`);
     return new Card()
         .header({ kicker: s.kickerHelp, title: s.helpTitle, lead: s.helpIntro, thumbnail: markUrl(siteUrl), thumbnailAlt: "VaultScope" })
