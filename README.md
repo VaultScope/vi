@@ -23,7 +23,7 @@ Members can connect their own VaultScope API key. Every reply below is visible o
 |---|---|---|
 | `/connect` | Opens a private form for the API key, checks it with VaultScope and stores it encrypted | any (the key needs the **API** channel) |
 | `/permissions` | Shows the key's name, channels, expiry, what Vi can do with it, and every permission it has | any |
-| `/services [service]` | Your services with status, IP and renewal date; one service with **Start / Restart / Stop / Kill** buttons (restart, stop and kill ask for confirmation) | `services:read`, buttons need `services:power` |
+| `/services [service]` | Your services with status, IP and renewal date; one service with the power buttons the dashboard offers for its type: **Start / Restart / Stop / Kill** for OCD apps and game servers, **Start / Restart / Stop** for VPS and dedicated servers, none for SFTP storage (restart, stop and kill ask for confirmation) | `services:read`, buttons need `services:power` |
 | `/invoices` | Your latest invoices and the open amount | `billing:read` |
 | `/disconnect` | Deletes Vi's copy of the key (revoke the key itself under Dashboard → API keys) | none |
 
