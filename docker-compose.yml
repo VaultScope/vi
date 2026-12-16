@@ -1,0 +1,9 @@
+services:
+  vi:
+    build: .
+    image: vaultscope/vi:latest
+    restart: unless-stopped
+    env_file: .env
+    # Only the health endpoint listens; keep it on loopback.
+    ports:
+      - "127.0.0.1:3005:3000"

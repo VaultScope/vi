@@ -1,0 +1,2379 @@
+{
+ "version": 1,
+ "generated_at": "fixture",
+ "articles": [
+  {
+   "id": "overview",
+   "title": {
+    "en": "Overview",
+    "de": "Überblick"
+   },
+   "category": {
+    "en": "Getting started",
+    "de": "Erste Schritte"
+   },
+   "path": "/docs",
+   "description": {
+    "en": "Where everything is: common tasks, hostnames and ports, and a map of every docs section.",
+    "de": "Wo alles steht: häufige Aufgaben, Hostnamen und Ports sowie eine Übersicht aller Docs-Bereiche."
+   },
+   "keywords": [
+    "overview",
+    "überblick",
+    "hostname",
+    "port",
+    "sftp.vaultscope.de",
+    "ocd.vaultscope.de",
+    "mcp.vaultscope.dev",
+    "api.vaultscope.de",
+    "status"
+   ],
+   "sections": [
+    {
+     "id": "common-tasks",
+     "title": {
+      "en": "Common tasks",
+      "de": "Häufige Aufgaben"
+     },
+     "content": {
+      "en": "Create an account, deploy an app, connect SFTP, create an API key, connect an assistant.",
+      "de": "Konto anlegen, App bereitstellen, SFTP verbinden, API-Schlüssel erstellen, Assistenten verbinden."
+     }
+    },
+    {
+     "id": "connection-details",
+     "title": {
+      "en": "Connection details",
+      "de": "Verbindungsdaten"
+     },
+     "content": {
+      "en": "SFTP sftp.vaultscope.de:2022, OCD panel, *.vaultscope.dev, SSH 22, REST API, MCP server, status page.",
+      "de": "SFTP sftp.vaultscope.de:2022, OCD-Panel, *.vaultscope.dev, SSH 22, REST-API, MCP-Server, Statusseite."
+     }
+    }
+   ]
+  },
+  {
+   "id": "getting-started",
+   "title": {
+    "en": "Getting started",
+    "de": "Loslegen"
+   },
+   "category": {
+    "en": "Getting started",
+    "de": "Erste Schritte"
+   },
+   "path": "/docs/getting-started",
+   "description": {
+    "en": "The four steps from no account to a running service, and where each one is explained.",
+    "de": "Die vier Schritte vom fehlenden Konto zum laufenden Dienst und wo jeder erklärt ist."
+   },
+   "keywords": [
+    "start",
+    "begin",
+    "first steps",
+    "erste schritte",
+    "loslegen"
+   ],
+   "sections": [
+    {
+     "id": "steps",
+     "title": {
+      "en": "The four steps",
+      "de": "Die vier Schritte"
+     },
+     "content": {
+      "en": "Create an account, secure it, choose a service, order it.",
+      "de": "Konto anlegen, absichern, Dienst wählen, bestellen."
+     }
+    }
+   ]
+  },
+  {
+   "id": "getting-started-account",
+   "title": {
+    "en": "Create your account",
+    "de": "Konto anlegen"
+   },
+   "category": {
+    "en": "Getting started",
+    "de": "Erste Schritte"
+   },
+   "path": "/docs/getting-started/account",
+   "description": {
+    "en": "Register, verify your email, sign in, and fill in billing details.",
+    "de": "Registrieren, E-Mail bestätigen, anmelden und Rechnungsdaten eintragen."
+   },
+   "keywords": [
+    "register",
+    "registrieren",
+    "sign up",
+    "login",
+    "anmelden",
+    "email",
+    "verify",
+    "vat",
+    "ust-idnr",
+    "profile",
+    "close account",
+    "konto"
+   ],
+   "sections": [
+    {
+     "id": "create-account",
+     "title": {
+      "en": "Register",
+      "de": "Registrieren"
+     },
+     "content": {
+      "en": "Open /register; EU customers; password at least 8 characters; optional company and VAT ID.",
+      "de": "/register öffnen; EU-Kunden; Passwort mindestens 8 Zeichen; optional Firma und USt-IdNr."
+     }
+    },
+    {
+     "id": "verify-email",
+     "title": {
+      "en": "Confirm your email",
+      "de": "E-Mail bestätigen"
+     },
+     "content": {
+      "en": "Time-limited link; request a new one under Dashboard → Account.",
+      "de": "Befristeter Link; neuen unter Dashboard → Account anfordern."
+     }
+    },
+    {
+     "id": "sign-in",
+     "title": {
+      "en": "Sign in",
+      "de": "Anmelden"
+     },
+     "content": {
+      "en": "Sign in at /login with email, password and 2FA code.",
+      "de": "Anmeldung unter /login mit E-Mail, Passwort und 2FA-Code."
+     }
+    },
+    {
+     "id": "account-settings",
+     "title": {
+      "en": "Account settings",
+      "de": "Kontoeinstellungen"
+     },
+     "content": {
+      "en": "Profile pages Account, Security, Billing, Preferences, Activity, Privacy & data. Close Account.",
+      "de": "Profilseiten Account, Security, Billing, Preferences, Activity, Privacy & data. Close Account."
+     }
+    }
+   ]
+  },
+  {
+   "id": "getting-started-security",
+   "title": {
+    "en": "Secure your account",
+    "de": "Konto absichern"
+   },
+   "category": {
+    "en": "Getting started",
+    "de": "Erste Schritte"
+   },
+   "path": "/docs/getting-started/security",
+   "description": {
+    "en": "Turn on two-factor authentication, keep recovery codes, and review activity.",
+    "de": "Zwei-Faktor-Authentifizierung einschalten, Wiederherstellungscodes sichern, Aktivität prüfen."
+   },
+   "keywords": [
+    "2fa",
+    "mfa",
+    "totp",
+    "passkey",
+    "webauthn",
+    "fingerprint",
+    "face id",
+    "windows hello",
+    "two-factor",
+    "zwei-faktor",
+    "recovery code",
+    "wiederherstellungscode",
+    "authenticator",
+    "activity"
+   ],
+   "sections": [
+    {
+     "id": "two-factor-auth",
+     "title": {
+      "en": "Turn on two-factor authentication",
+      "de": "Zwei-Faktor-Authentifizierung einschalten"
+     },
+     "content": {
+      "en": "Dashboard → Account → Security, scan the QR code, save recovery codes.",
+      "de": "Dashboard → Account → Security, QR-Code scannen, Wiederherstellungscodes speichern."
+     }
+    },
+    {
+     "id": "passkeys",
+     "title": {
+      "en": "Sign in with a passkey",
+      "de": "Mit Passkey anmelden"
+     },
+     "content": {
+      "en": "Dashboard → Account → Security → Passkeys: fingerprint, face or PIN instead of password and 2FA code; works in the OCD Panel too.",
+      "de": "Dashboard → Account → Security → Passkeys: Fingerabdruck, Gesicht oder PIN statt Passwort und 2FA-Code; auch im OCD Panel."
+     }
+    },
+    {
+     "id": "recovery",
+     "title": {
+      "en": "Lost your phone",
+      "de": "Telefon verloren"
+     },
+     "content": {
+      "en": "Sign in with a recovery code, turn 2FA off and on again.",
+      "de": "Mit Wiederherstellungscode anmelden, 2FA aus- und wieder einschalten."
+     }
+    },
+    {
+     "id": "api-keys",
+     "title": {
+      "en": "API keys and assistants",
+      "de": "API-Schlüssel und Assistenten"
+     },
+     "content": {
+      "en": "Keys bypass 2FA; give them only the permissions they need.",
+      "de": "Schlüssel umgehen 2FA; nur nötige Berechtigungen vergeben."
+     }
+    },
+    {
+     "id": "activity",
+     "title": {
+      "en": "Review activity",
+      "de": "Aktivität prüfen"
+     },
+     "content": {
+      "en": "Sign-ins, billing, service and API key changes.",
+      "de": "Anmeldungen, Abrechnung, Dienst- und Schlüsseländerungen."
+     }
+    }
+   ]
+  },
+  {
+   "id": "getting-started-choose-service",
+   "title": {
+    "en": "Choose a service",
+    "de": "Dienst wählen"
+   },
+   "category": {
+    "en": "Getting started",
+    "de": "Erste Schritte"
+   },
+   "path": "/docs/getting-started/choose-service",
+   "description": {
+    "en": "What each service is for and which ones you can order right now.",
+    "de": "Wofür jeder Dienst gedacht ist und welche Sie gerade bestellen können."
+   },
+   "keywords": [
+    "compare",
+    "vergleich",
+    "which service",
+    "availability",
+    "verfügbarkeit",
+    "ocd",
+    "sftp",
+    "dedicated",
+    "vps"
+   ],
+   "sections": [
+    {
+     "id": "choose-service",
+     "title": {
+      "en": "Services",
+      "de": "Dienste"
+     },
+     "content": {
+      "en": "OCD, SFTP storage, dedicated servers, Cloud VPS with live availability.",
+      "de": "OCD, SFTP-Speicher, dedizierte Server, Cloud VPS mit Live-Verfügbarkeit."
+     }
+    },
+    {
+     "id": "compare",
+     "title": {
+      "en": "Who manages what",
+      "de": "Wer verwaltet was"
+     },
+     "content": {
+      "en": "Responsibilities for OS, configuration, backups and certificates.",
+      "de": "Zuständigkeiten für Betriebssystem, Konfiguration, Backups und Zertifikate."
+     }
+    }
+   ]
+  },
+  {
+   "id": "getting-started-first-order",
+   "title": {
+    "en": "Place your first order",
+    "de": "Erste Bestellung"
+   },
+   "category": {
+    "en": "Getting started",
+    "de": "Erste Schritte"
+   },
+   "path": "/docs/getting-started/first-order",
+   "description": {
+    "en": "Checkout, billing terms, promo codes, partner links, and order statuses.",
+    "de": "Bestellvorgang, Laufzeiten, Gutscheincodes, Partner-Links und Bestellstatus."
+   },
+   "keywords": [
+    "order",
+    "bestellen",
+    "checkout",
+    "promo",
+    "gutschein",
+    "trial",
+    "test",
+    "partner",
+    "billing cycle",
+    "laufzeit",
+    "status",
+    "provisioning"
+   ],
+   "sections": [
+    {
+     "id": "deploy-flow",
+     "title": {
+      "en": "Start an order",
+      "de": "Bestellung beginnen"
+     },
+     "content": {
+      "en": "Deploy Infrastructure at /dashboard/new.",
+      "de": "Deploy Infrastructure unter /dashboard/new."
+     }
+    },
+    {
+     "id": "billing-cycles-promo",
+     "title": {
+      "en": "Billing terms and promo codes",
+      "de": "Laufzeiten und Gutscheincodes"
+     },
+     "content": {
+      "en": "Monthly to triennial terms; promo codes are checked before payment.",
+      "de": "Monatlich bis dreijährlich; Gutscheincodes werden vor der Zahlung geprüft."
+     }
+    },
+    {
+     "id": "partner-campaigns",
+     "title": {
+      "en": "Partner links",
+      "de": "Partner-Links"
+     },
+     "content": {
+      "en": "Partner pages /ps/:slug apply trials and bundled add-ons.",
+      "de": "Partnerseiten /ps/:slug wenden Testzeiträume und Add-ons an."
+     }
+    },
+    {
+     "id": "checkout-and-tracking",
+     "title": {
+      "en": "Pay and track the order",
+      "de": "Bezahlen und Bestellung verfolgen"
+     },
+     "content": {
+      "en": "Stripe payment, order statuses from Payment Received to Active.",
+      "de": "Stripe-Zahlung, Bestellstatus von Payment Received bis Active."
+     }
+    }
+   ]
+  },
+  {
+   "id": "ocd",
+   "title": {
+    "en": "How OCD works",
+    "de": "So funktioniert OCD"
+   },
+   "category": {
+    "en": "OCD apps",
+    "de": "OCD-Apps"
+   },
+   "path": "/docs/ocd",
+   "description": {
+    "en": "Containers on managed nodes or your own server, tiers, and what you can change.",
+    "de": "Container auf verwalteten Nodes oder eigenem Server, Tarife und was Sie ändern können."
+   },
+   "keywords": [
+    "ocd",
+    "one-click deploy",
+    "ocd panel",
+    "container",
+    "tier",
+    "tarif",
+    "starter",
+    "standard",
+    "pro"
+   ],
+   "sections": [
+    {
+     "id": "what-is-ocd",
+     "title": {
+      "en": "The model",
+      "de": "Das Modell"
+     },
+     "content": {
+      "en": "Containers on managed nodes or your own server, exportable as Docker Compose.",
+      "de": "Container auf verwalteten Nodes oder eigenem Server, als Docker Compose exportierbar."
+     }
+    },
+    {
+     "id": "tiers",
+     "title": {
+      "en": "Tiers",
+      "de": "Tarife"
+     },
+     "content": {
+      "en": "Starter, Standard and Pro with CPU, RAM and disk.",
+      "de": "Starter, Standard und Pro mit CPU, RAM und Speicher."
+     }
+    }
+   ]
+  },
+  {
+   "id": "ocd-deploy",
+   "title": {
+    "en": "Deploy an app",
+    "de": "App bereitstellen"
+   },
+   "category": {
+    "en": "OCD apps",
+    "de": "OCD-Apps"
+   },
+   "path": "/docs/ocd/deploy",
+   "description": {
+    "en": "From the catalog or your own Docker Compose file, with a check that it runs.",
+    "de": "Aus dem Katalog oder mit eigener Docker-Compose-Datei, mit Prüfung, dass sie läuft."
+   },
+   "keywords": [
+    "deploy",
+    "bereitstellen",
+    "catalog",
+    "katalog",
+    "compose",
+    "docker-compose",
+    "yaml",
+    "custom"
+   ],
+   "sections": [
+    {
+     "id": "catalog",
+     "title": {
+      "en": "From the catalog",
+      "de": "Aus dem Katalog"
+     },
+     "content": {
+      "en": "Choose an app, a tier and its variables.",
+      "de": "App, Tarif und Variablen wählen."
+     }
+    },
+    {
+     "id": "compose",
+     "title": {
+      "en": "Your own Docker Compose file",
+      "de": "Eigene Docker-Compose-Datei"
+     },
+     "content": {
+      "en": "Up to 256 KB, only on My Nodes.",
+      "de": "Bis 256 KB, nur auf My Nodes."
+     }
+    },
+    {
+     "id": "automate",
+     "title": {
+      "en": "With the API or an assistant",
+      "de": "Per API oder Assistent"
+     },
+     "content": {
+      "en": "orders:ocd keys order OCD apps; paid orders return a checkout link.",
+      "de": "Schlüssel mit orders:ocd bestellen OCD-Apps; bezahlte Bestellungen liefern einen Checkout-Link."
+     }
+    }
+   ]
+  },
+  {
+   "id": "ocd-manage",
+   "title": {
+    "en": "Configure and run",
+    "de": "Konfigurieren und betreiben"
+   },
+   "category": {
+    "en": "OCD apps",
+    "de": "OCD-Apps"
+   },
+   "path": "/docs/ocd/manage",
+   "description": {
+    "en": "Power actions, environment variables, logs, and reserved variable names.",
+    "de": "Power-Aktionen, Umgebungsvariablen, Logs und reservierte Variablennamen."
+   },
+   "keywords": [
+    "environment",
+    "umgebungsvariablen",
+    "env",
+    ".env",
+    "restart",
+    "logs",
+    "reinstall",
+    "blocked",
+    "reserved",
+    "reserviert"
+   ],
+   "sections": [
+    {
+     "id": "instance-management",
+     "title": {
+      "en": "The app page",
+      "de": "Die App-Seite"
+     },
+     "content": {
+      "en": "Tabs: Overview & Runtime, Domains, Compose, Environment, Databases, Logs.",
+      "de": "Reiter: Overview & Runtime, Domains, Compose, Environment, Databases, Logs."
+     }
+    },
+    {
+     "id": "environment",
+     "title": {
+      "en": "Change environment variables",
+      "de": "Umgebungsvariablen ändern"
+     },
+     "content": {
+      "en": "Save up to 64 variables, then restart.",
+      "de": "Bis zu 64 Variablen speichern, dann neu starten."
+     }
+    },
+    {
+     "id": "blocked-variables",
+     "title": {
+      "en": "Reserved variable names",
+      "de": "Reservierte Variablennamen"
+     },
+     "content": {
+      "en": "PATH, HOME, LD_PRELOAD, PELICAN_, SERVER_ and others are rejected.",
+      "de": "PATH, HOME, LD_PRELOAD, PELICAN_, SERVER_ und weitere werden abgelehnt."
+     }
+    },
+    {
+     "id": "logs",
+     "title": {
+      "en": "When an app does not start",
+      "de": "Wenn eine App nicht startet"
+     },
+     "content": {
+      "en": "Read Container Logs, fix, restart.",
+      "de": "Container Logs lesen, beheben, neu starten."
+     }
+    }
+   ]
+  },
+  {
+   "id": "ocd-panel",
+   "title": {
+    "en": "The OCD Panel",
+    "de": "Das OCD Panel"
+   },
+   "category": {
+    "en": "OCD apps",
+    "de": "OCD-Apps"
+   },
+   "path": "/docs/ocd/panel",
+   "description": {
+    "en": "Sign in with VaultScope, console, files, SFTP and schedules.",
+    "de": "Anmeldung mit VaultScope, Konsole, Dateien, SFTP und Zeitpläne."
+   },
+   "keywords": [
+    "ocd panel",
+    "panel",
+    "sftp",
+    "console",
+    "konsole",
+    "files",
+    "dateien",
+    "schedule",
+    "zeitplan",
+    "login",
+    "2fa",
+    "view in ocd"
+   ],
+   "sections": [
+    {
+     "id": "sign-in",
+     "title": {
+      "en": "Sign in",
+      "de": "Anmelden"
+     },
+     "content": {
+      "en": "View in OCD signs you in with your VaultScope account and 2FA.",
+      "de": "„View in OCD“ meldet Sie mit Ihrem VaultScope-Konto und 2FA an."
+     }
+    },
+    {
+     "id": "account-sync",
+     "title": {
+      "en": "One account, managed by VaultScope",
+      "de": "Ein Konto, verwaltet von VaultScope"
+     },
+     "content": {
+      "en": "Username, email and password follow your VaultScope account.",
+      "de": "Benutzername, E-Mail und Passwort folgen Ihrem VaultScope-Konto."
+     }
+    },
+    {
+     "id": "sftp",
+     "title": {
+      "en": "Files over SFTP",
+      "de": "Dateien per SFTP"
+     },
+     "content": {
+      "en": "fsn1.ocd.vaultscope.de port 2022, username.serverid, SFTP password from Account → Security.",
+      "de": "fsn1.ocd.vaultscope.de Port 2022, benutzername.serverid, SFTP-Passwort aus Konto → Security."
+     }
+    },
+    {
+     "id": "console-files-schedules",
+     "title": {
+      "en": "Console, files and schedules",
+      "de": "Konsole, Dateien und Zeitpläne"
+     },
+     "content": {
+      "en": "Commands, file manager, scheduled restarts, startup settings.",
+      "de": "Befehle, Dateimanager, geplante Neustarts, Starteinstellungen."
+     }
+    }
+   ]
+  },
+  {
+   "id": "ocd-domains",
+   "title": {
+    "en": "Domains and HTTPS",
+    "de": "Domains und HTTPS"
+   },
+   "category": {
+    "en": "OCD apps",
+    "de": "OCD-Apps"
+   },
+   "path": "/docs/ocd/domains",
+   "description": {
+    "en": "Free *.vaultscope.dev subdomains, your own domains, DNS records, and the add-on.",
+    "de": "Kostenlose *.vaultscope.dev-Subdomains, eigene Domains, DNS-Einträge und das Add-on."
+   },
+   "keywords": [
+    "domain",
+    "dns",
+    "cname",
+    "txt",
+    "https",
+    "tls",
+    "certificate",
+    "zertifikat",
+    "vaultscope.dev",
+    "add-on",
+    "fsn1"
+   ],
+   "sections": [
+    {
+     "id": "domains-addon",
+     "title": {
+      "en": "What is included",
+      "de": "Was enthalten ist"
+     },
+     "content": {
+      "en": "One free *.vaultscope.dev per app; Domain Add-On €1.99/month.",
+      "de": "Eine kostenlose *.vaultscope.dev pro App; Domain-Add-on 1,99 €/Monat."
+     }
+    },
+    {
+     "id": "add-domain",
+     "title": {
+      "en": "Add a domain",
+      "de": "Domain hinzufügen"
+     },
+     "content": {
+      "en": "Domains & Routing → Add Domain Setup → Verify & Activate Route.",
+      "de": "Domains & Routing → Add Domain Setup → Verify & Activate Route."
+     }
+    },
+    {
+     "id": "dns-records",
+     "title": {
+      "en": "DNS records for your own domain",
+      "de": "DNS-Einträge für eigene Domains"
+     },
+     "content": {
+      "en": "_vaultscope-challenge TXT, CNAME fsn1.vaultscope.dev, apex A 176.9.0.167.",
+      "de": "_vaultscope-challenge TXT, CNAME fsn1.vaultscope.dev, Apex A 176.9.0.167."
+     }
+    }
+   ]
+  },
+  {
+   "id": "ocd-databases",
+   "title": {
+    "en": "Databases",
+    "de": "Datenbanken"
+   },
+   "category": {
+    "en": "OCD apps",
+    "de": "OCD-Apps"
+   },
+   "path": "/docs/ocd/databases",
+   "description": {
+    "en": "Create a database for an app, connect to it, and rotate its password.",
+    "de": "Datenbank für eine App anlegen, verbinden und Passwort rotieren."
+   },
+   "keywords": [
+    "database",
+    "datenbank",
+    "mysql",
+    "mariadb",
+    "password",
+    "mysqldump"
+   ],
+   "sections": [
+    {
+     "id": "create",
+     "title": {
+      "en": "Create a database",
+      "de": "Datenbank anlegen"
+     },
+     "content": {
+      "en": "Databases tab; copy credentials into variables.",
+      "de": "Reiter Databases; Zugangsdaten in Variablen übernehmen."
+     }
+    },
+    {
+     "id": "rotate",
+     "title": {
+      "en": "Rotate or delete",
+      "de": "Rotieren oder löschen"
+     },
+     "content": {
+      "en": "Reset Password needs a browser login.",
+      "de": "Reset Password braucht eine Browser-Anmeldung."
+     }
+    },
+    {
+     "id": "backup",
+     "title": {
+      "en": "Back up a database",
+      "de": "Datenbank sichern"
+     },
+     "content": {
+      "en": "mysqldump and rclone to SFTP.",
+      "de": "mysqldump und rclone auf SFTP."
+     }
+    }
+   ]
+  },
+  {
+   "id": "ocd-own-server",
+   "title": {
+    "en": "Groups, own servers, export",
+    "de": "Gruppen, eigene Server, Export"
+   },
+   "category": {
+    "en": "OCD apps",
+    "de": "OCD-Apps"
+   },
+   "path": "/docs/ocd/own-server",
+   "description": {
+    "en": "Group related apps, run OCD on your own Linux server, migrate, or export everything.",
+    "de": "Zusammengehörige Apps gruppieren, OCD auf eigenem Linux-Server, migrieren oder alles exportieren."
+   },
+   "keywords": [
+    "group",
+    "gruppe",
+    "node",
+    "my nodes",
+    "migration",
+    "export",
+    "restore.sh",
+    "byo"
+   ],
+   "sections": [
+    {
+     "id": "groups",
+     "title": {
+      "en": "Groups",
+      "de": "Gruppen"
+     },
+     "content": {
+      "en": "Apps in a group share a private network.",
+      "de": "Apps einer Gruppe teilen ein privates Netzwerk."
+     }
+    },
+    {
+     "id": "my-nodes",
+     "title": {
+      "en": "Your own server (My Nodes)",
+      "de": "Eigener Server (My Nodes)"
+     },
+     "content": {
+      "en": "Register a Linux server with the setup script.",
+      "de": "Linux-Server mit dem Einrichtungsskript registrieren."
+     }
+    },
+    {
+     "id": "groups-nodes-migration",
+     "title": {
+      "en": "Migrate or export",
+      "de": "Migrieren oder exportieren"
+     },
+     "content": {
+      "en": "Export bundle with docker-compose.yml, .env and restore.sh.",
+      "de": "Export-Paket mit docker-compose.yml, .env und restore.sh."
+     }
+    }
+   ]
+  },
+  {
+   "id": "game-servers",
+   "title": {
+    "en": "Game servers",
+    "de": "Gameserver"
+   },
+   "category": {
+    "en": "Game servers",
+    "de": "Gameserver"
+   },
+   "path": "/docs/game-servers",
+   "description": {
+    "en": "Available games, ordering, and connecting with your server address.",
+    "de": "Verfügbare Spiele, Bestellung und Verbinden mit Ihrer Serveradresse."
+   },
+   "keywords": [
+    "game",
+    "gameserver",
+    "minecraft",
+    "paper",
+    "fabric",
+    "forge",
+    "modpack",
+    "rust",
+    "palworld",
+    "satisfactory",
+    "fivem",
+    "port"
+   ],
+   "sections": [
+    {
+     "id": "games",
+     "title": {
+      "en": "Available games",
+      "de": "Verfügbare Spiele"
+     },
+     "content": {
+      "en": "Minecraft (Paper, Vanilla, mod loaders, modpacks), Rust, Satisfactory, Palworld, FiveM.",
+      "de": "Minecraft (Paper, Vanilla, Mod-Loader, Modpacks), Rust, Satisfactory, Palworld, FiveM."
+     }
+    },
+    {
+     "id": "order",
+     "title": {
+      "en": "Order a game server",
+      "de": "Gameserver bestellen"
+     },
+     "content": {
+      "en": "Plan, game, settings, EULA, checkout.",
+      "de": "Tarif, Spiel, Einstellungen, EULA, Bestellung."
+     }
+    },
+    {
+     "id": "connect",
+     "title": {
+      "en": "Connect",
+      "de": "Verbinden"
+     },
+     "content": {
+      "en": "Copy the address and port from the Connect card.",
+      "de": "Adresse und Port aus der Karte „Connect“ kopieren."
+     }
+    }
+   ]
+  },
+  {
+   "id": "game-servers-manage",
+   "title": {
+    "en": "Run and manage",
+    "de": "Betreiben und verwalten"
+   },
+   "category": {
+    "en": "Game servers",
+    "de": "Gameserver"
+   },
+   "path": "/docs/game-servers/manage",
+   "description": {
+    "en": "Versions and settings, mods and plugins, worlds, backups, cancelling.",
+    "de": "Versionen und Einstellungen, Mods und Plugins, Welten, Backups, Kündigung."
+   },
+   "keywords": [
+    "mods",
+    "plugins",
+    "world",
+    "welt",
+    "reinstall",
+    "version",
+    "backup",
+    "cancel",
+    "kündigen"
+   ],
+   "sections": [
+    {
+     "id": "settings",
+     "title": {
+      "en": "Change version and settings",
+      "de": "Version und Einstellungen ändern"
+     },
+     "content": {
+      "en": "Startup tab in the OCD Panel, then Reinstall or restart.",
+      "de": "Reiter „Startup“ im OCD Panel, dann Reinstall oder Neustart."
+     }
+    },
+    {
+     "id": "mods",
+     "title": {
+      "en": "Plugins, mods and worlds",
+      "de": "Plugins, Mods und Welten"
+     },
+     "content": {
+      "en": "plugins/ and mods/ folders, upload a world.",
+      "de": "Ordner plugins/ und mods/, Welt hochladen."
+     }
+    },
+    {
+     "id": "cancel",
+     "title": {
+      "en": "Cancel or delete",
+      "de": "Kündigen oder löschen"
+     },
+     "content": {
+      "en": "Files are removed and ports released.",
+      "de": "Dateien werden entfernt und Ports freigegeben."
+     }
+    }
+   ]
+  },
+  {
+   "id": "storage",
+   "title": {
+    "en": "SFTP storage",
+    "de": "SFTP-Speicher"
+   },
+   "category": {
+    "en": "Servers and storage",
+    "de": "Server und Speicher"
+   },
+   "path": "/docs/storage",
+   "description": {
+    "en": "Connect on port 2022 with sftp, rclone, SSHFS, a desktop client, or the browser.",
+    "de": "Über Port 2022 mit sftp, rclone, SSHFS, Desktop-Client oder Browser verbinden."
+   },
+   "keywords": [
+    "sftp",
+    "storage",
+    "speicher",
+    "2022",
+    "rclone",
+    "sshfs",
+    "filezilla",
+    "winscp",
+    "fthr",
+    "web client"
+   ],
+   "sections": [
+    {
+     "id": "connection-details",
+     "title": {
+      "en": "Connection details",
+      "de": "Verbindungsdaten"
+     },
+     "content": {
+      "en": "sftp.vaultscope.de port 2022.",
+      "de": "sftp.vaultscope.de Port 2022."
+     }
+    },
+    {
+     "id": "sftp-clients",
+     "title": {
+      "en": "Connect",
+      "de": "Verbinden"
+     },
+     "content": {
+      "en": "sftp, rclone, SSHFS and desktop clients.",
+      "de": "sftp, rclone, SSHFS und Desktop-Clients."
+     }
+    },
+    {
+     "id": "web-file-manager",
+     "title": {
+      "en": "In the browser",
+      "de": "Im Browser"
+     },
+     "content": {
+      "en": "sftp.vaultscope.de/web/client.",
+      "de": "sftp.vaultscope.de/web/client."
+     }
+    },
+    {
+     "id": "fthr-integration",
+     "title": {
+      "en": "FTHR preset",
+      "de": "FTHR-Vorlage"
+     },
+     "content": {
+      "en": "Copy the FTHR configuration from the storage card.",
+      "de": "FTHR-Konfiguration von der Speicherkarte kopieren."
+     }
+    }
+   ]
+  },
+  {
+   "id": "storage-backups",
+   "title": {
+    "en": "Automated backups",
+    "de": "Automatische Backups"
+   },
+   "category": {
+    "en": "Servers and storage",
+    "de": "Server und Speicher"
+   },
+   "path": "/docs/storage/backups",
+   "description": {
+    "en": "Nightly rclone backups with systemd or cron, verification, and restores.",
+    "de": "Nächtliche rclone-Backups mit systemd oder cron, Prüfung und Wiederherstellung."
+   },
+   "keywords": [
+    "backup",
+    "sicherung",
+    "rclone sync",
+    "cron",
+    "systemd",
+    "restore",
+    "wiederherstellen"
+   ],
+   "sections": [
+    {
+     "id": "sync",
+     "title": {
+      "en": "Sync a folder",
+      "de": "Ordner synchronisieren"
+     },
+     "content": {
+      "en": "rclone sync and rclone check.",
+      "de": "rclone sync und rclone check."
+     }
+    },
+    {
+     "id": "schedule",
+     "title": {
+      "en": "Run it every night",
+      "de": "Jede Nacht ausführen"
+     },
+     "content": {
+      "en": "cron or a systemd timer.",
+      "de": "cron oder ein systemd-Timer."
+     }
+    },
+    {
+     "id": "restore",
+     "title": {
+      "en": "Restore",
+      "de": "Wiederherstellen"
+     },
+     "content": {
+      "en": "rclone copy back and test restores.",
+      "de": "Mit rclone copy zurückholen und Wiederherstellung testen."
+     }
+    }
+   ]
+  },
+  {
+   "id": "dedicated",
+   "title": {
+    "en": "Dedicated servers",
+    "de": "Dedizierte Server"
+   },
+   "category": {
+    "en": "Servers and storage",
+    "de": "Server und Speicher"
+   },
+   "path": "/docs/dedicated",
+   "description": {
+    "en": "Delivery, first login, and the IPMI/KVM console for out-of-band access.",
+    "de": "Bereitstellung, erste Anmeldung und IPMI/KVM-Konsole für den Zugriff ohne Betriebssystem."
+   },
+   "keywords": [
+    "dedicated",
+    "dediziert",
+    "bare metal",
+    "ipmi",
+    "kvm",
+    "root",
+    "ssh"
+   ],
+   "sections": [
+    {
+     "id": "hardware-specs",
+     "title": {
+      "en": "Your server page",
+      "de": "Ihre Serverseite"
+     },
+     "content": {
+      "en": "IP, credentials, first SSH login.",
+      "de": "IP, Zugangsdaten, erste SSH-Anmeldung."
+     }
+    },
+    {
+     "id": "ipmi-kvm",
+     "title": {
+      "en": "IPMI / KVM console",
+      "de": "IPMI/KVM-Konsole"
+     },
+     "content": {
+      "en": "Out-of-band access, BIOS, ISO virtual media.",
+      "de": "Out-of-Band-Zugriff, BIOS, ISO als virtuelles Medium."
+     }
+    }
+   ]
+  },
+  {
+   "id": "dedicated-maintenance",
+   "title": {
+    "en": "Reinstall and diagnostics",
+    "de": "Neuinstallation und Diagnose"
+   },
+   "category": {
+    "en": "Servers and storage",
+    "de": "Server und Speicher"
+   },
+   "path": "/docs/dedicated/maintenance",
+   "description": {
+    "en": "Power, reinstall, hardware diagnostics, extra IPs, and reverse DNS.",
+    "de": "Power, Neuinstallation, Hardware-Diagnose, zusätzliche IPs und Reverse DNS."
+   },
+   "keywords": [
+    "reinstall",
+    "neuinstallation",
+    "smartctl",
+    "sensors",
+    "dmesg",
+    "rdns",
+    "reverse dns",
+    "ptr"
+   ],
+   "sections": [
+    {
+     "id": "power-reinstall",
+     "title": {
+      "en": "Power and reinstall",
+      "de": "Power und Neuinstallation"
+     },
+     "content": {
+      "en": "Reinstall Bare-Metal OS erases all disks.",
+      "de": "Reinstall Bare-Metal OS löscht alle Festplatten."
+     }
+    },
+    {
+     "id": "hardware-diagnostics",
+     "title": {
+      "en": "Hardware diagnostics",
+      "de": "Hardware-Diagnose"
+     },
+     "content": {
+      "en": "smartctl, sensors, dmesg.",
+      "de": "smartctl, sensors, dmesg."
+     }
+    },
+    {
+     "id": "network-uplinks",
+     "title": {
+      "en": "Network and reverse DNS",
+      "de": "Netzwerk und Reverse DNS"
+     },
+     "content": {
+      "en": "PTR records by ticket after the A record.",
+      "de": "PTR-Einträge per Ticket nach dem A-Eintrag."
+     }
+    }
+   ]
+  },
+  {
+   "id": "vps",
+   "title": {
+    "en": "Cloud VPS",
+    "de": "Cloud VPS"
+   },
+   "category": {
+    "en": "Servers and storage",
+    "de": "Server und Speicher"
+   },
+   "path": "/docs/vps",
+   "description": {
+    "en": "SSH keys, power actions, the browser console, reinstalling, and reverse DNS.",
+    "de": "SSH-Schlüssel, Power-Aktionen, Browser-Konsole, Neuinstallation und Reverse DNS."
+   },
+   "keywords": [
+    "vps",
+    "cloud",
+    "ssh",
+    "ed25519",
+    "console",
+    "konsole",
+    "waitlist",
+    "warteliste"
+   ],
+   "sections": [
+    {
+     "id": "connecting-ssh",
+     "title": {
+      "en": "Connect over SSH",
+      "de": "Per SSH verbinden"
+     },
+     "content": {
+      "en": "ssh-keygen -t ed25519 and ~/.ssh/config.",
+      "de": "ssh-keygen -t ed25519 und ~/.ssh/config."
+     }
+    },
+    {
+     "id": "power-management",
+     "title": {
+      "en": "Power, console and reinstall",
+      "de": "Power, Konsole und Neuinstallation"
+     },
+     "content": {
+      "en": "Start, stop, console, reinstall, cancel.",
+      "de": "Start, Stopp, Konsole, Neuinstallation, Kündigung."
+     }
+    },
+    {
+     "id": "networking-rdns",
+     "title": {
+      "en": "Reverse DNS",
+      "de": "Reverse DNS"
+     },
+     "content": {
+      "en": "A record first, then a ticket.",
+      "de": "Zuerst A-Eintrag, dann Ticket."
+     }
+    }
+   ]
+  },
+  {
+   "id": "billing",
+   "title": {
+    "en": "Billing and invoices",
+    "de": "Abrechnung und Rechnungen"
+   },
+   "category": {
+    "en": "Billing and help",
+    "de": "Abrechnung und Hilfe"
+   },
+   "path": "/docs/billing",
+   "description": {
+    "en": "Pay invoices, renewals and suspension, cancelling, VAT IDs, and invoice recipients.",
+    "de": "Rechnungen bezahlen, Verlängerung und Sperre, Kündigung, USt-IdNr. und Rechnungsempfänger."
+   },
+   "keywords": [
+    "invoice",
+    "rechnung",
+    "pay",
+    "bezahlen",
+    "pdf",
+    "overdue",
+    "suspended",
+    "gesperrt",
+    "cancel",
+    "kündigen",
+    "vat",
+    "vies",
+    "gobd"
+   ],
+   "sections": [
+    {
+     "id": "pdf-and-payment",
+     "title": {
+      "en": "Pay and download",
+      "de": "Bezahlen und herunterladen"
+     },
+     "content": {
+      "en": "Pay Open Invoice, Pay Now, PDF download.",
+      "de": "Pay Open Invoice, Pay Now, PDF-Download."
+     }
+    },
+    {
+     "id": "renewals-and-cancellations",
+     "title": {
+      "en": "Due dates, suspension and cancelling",
+      "de": "Fälligkeit, Sperrung und Kündigung"
+     },
+     "content": {
+      "en": "Due in 14 days; suspended after 7 days overdue.",
+      "de": "Fällig in 14 Tagen; Sperrung nach 7 Tagen Verzug."
+     }
+    },
+    {
+     "id": "invoice-recipients",
+     "title": {
+      "en": "Invoice recipients",
+      "de": "Rechnungsempfänger"
+     },
+     "content": {
+      "en": "Extra addresses confirmed by email.",
+      "de": "Zusätzliche Adressen per E-Mail bestätigt."
+     }
+    },
+    {
+     "id": "vat-taxation",
+     "title": {
+      "en": "VAT",
+      "de": "Umsatzsteuer"
+     },
+     "content": {
+      "en": "VAT ID checked via VIES.",
+      "de": "USt-IdNr. per VIES geprüft."
+     }
+    },
+    {
+     "id": "gobd-compliance",
+     "title": {
+      "en": "Invoice records",
+      "de": "Rechnungsaufbewahrung"
+     },
+     "content": {
+      "en": "INV- numbering, SHA-256 checksum.",
+      "de": "INV-Nummerierung, SHA-256-Prüfsumme."
+     }
+    }
+   ]
+  },
+  {
+   "id": "support",
+   "title": {
+    "en": "Support tickets",
+    "de": "Support-Tickets"
+   },
+   "category": {
+    "en": "Billing and help",
+    "de": "Abrechnung und Hilfe"
+   },
+   "path": "/docs/support",
+   "description": {
+    "en": "Write a ticket we can act on, priorities, statuses, attachments, and outages.",
+    "de": "Ein bearbeitbares Ticket schreiben, Prioritäten, Status, Anhänge und Störungen."
+   },
+   "keywords": [
+    "ticket",
+    "support",
+    "priority",
+    "priorität",
+    "attachment",
+    "anhang",
+    "status page",
+    "outage",
+    "ausfall"
+   ],
+   "sections": [
+    {
+     "id": "submitting-tickets",
+     "title": {
+      "en": "Open a ticket",
+      "de": "Ticket eröffnen"
+     },
+     "content": {
+      "en": "Dashboard → Support → Open Ticket.",
+      "de": "Dashboard → Support → Open Ticket."
+     }
+    },
+    {
+     "id": "priority-slas",
+     "title": {
+      "en": "Priority",
+      "de": "Priorität"
+     },
+     "content": {
+      "en": "Low, Normal, High.",
+      "de": "Low, Normal, High."
+     }
+    },
+    {
+     "id": "ticket-lifecycle-attachments",
+     "title": {
+      "en": "Ticket status",
+      "de": "Ticketstatus"
+     },
+     "content": {
+      "en": "Open, In Progress, Waiting Customer, Closed.",
+      "de": "Open, In Progress, Waiting Customer, Closed."
+     }
+    },
+    {
+     "id": "outage-escalation",
+     "title": {
+      "en": "Outages",
+      "de": "Ausfälle"
+     },
+     "content": {
+      "en": "Check status.vaultscope.de, then open a High ticket.",
+      "de": "status.vaultscope.de prüfen, dann High-Ticket eröffnen."
+     }
+    }
+   ]
+  },
+  {
+   "id": "troubleshooting",
+   "title": {
+    "en": "Troubleshooting",
+    "de": "Fehlerbehebung"
+   },
+   "category": {
+    "en": "Billing and help",
+    "de": "Abrechnung und Hilfe"
+   },
+   "path": "/docs/troubleshooting",
+   "description": {
+    "en": "Fixes for sign-in, OCD apps and domains, SFTP, server access, and API keys.",
+    "de": "Lösungen für Anmeldung, OCD-Apps und Domains, SFTP, Serverzugang und API-Schlüssel."
+   },
+   "keywords": [
+    "problem",
+    "fehler",
+    "error",
+    "not working",
+    "funktioniert nicht",
+    "401",
+    "403",
+    "402",
+    "abuse",
+    "dmca"
+   ],
+   "sections": [
+    {
+     "id": "account-recovery",
+     "title": {
+      "en": "Sign-in and 2FA",
+      "de": "Anmeldung und 2FA"
+     },
+     "content": {
+      "en": "Lost phone, no recovery codes, expired link.",
+      "de": "Telefon verloren, keine Codes, abgelaufener Link."
+     }
+    },
+    {
+     "id": "ocd-domain-troubleshooting",
+     "title": {
+      "en": "OCD apps and domains",
+      "de": "OCD-Apps und Domains"
+     },
+     "content": {
+      "en": "Domain will not verify, rejected variables, app stops.",
+      "de": "Domain lässt sich nicht bestätigen, abgelehnte Variablen, App stoppt."
+     }
+    },
+    {
+     "id": "sftp-vps-ds-troubleshooting",
+     "title": {
+      "en": "SFTP and server access",
+      "de": "SFTP und Serverzugriff"
+     },
+     "content": {
+      "en": "Port 2022, firewall lockout, server does not boot.",
+      "de": "Port 2022, Firewall-Sperre, Server startet nicht."
+     }
+    },
+    {
+     "id": "api-mcp-troubleshooting",
+     "title": {
+      "en": "API keys and assistants",
+      "de": "API-Schlüssel und Assistenten"
+     },
+     "content": {
+      "en": "401, 403 permission or channel, 402 checkout.",
+      "de": "401, 403 Berechtigung oder Kanal, 402 Checkout."
+     }
+    },
+    {
+     "id": "abuse-dmca-reports",
+     "title": {
+      "en": "Report abuse or copyright",
+      "de": "Missbrauch oder Urheberrecht melden"
+     },
+     "content": {
+      "en": "Public forms for abuse, DMCA and other reports.",
+      "de": "Öffentliche Formulare für Missbrauch, DMCA und Sonstiges."
+     }
+    }
+   ]
+  },
+  {
+   "id": "api",
+   "title": {
+    "en": "API quickstart",
+    "de": "API-Schnellstart"
+   },
+   "category": {
+    "en": "REST API",
+    "de": "REST-API"
+   },
+   "path": "/docs/api",
+   "description": {
+    "en": "Base URL, your first authenticated request, and how requests and responses look.",
+    "de": "Basis-URL, erste authentifizierte Anfrage und Aufbau von Anfragen und Antworten."
+   },
+   "keywords": [
+    "api",
+    "rest",
+    "http",
+    "json",
+    "curl",
+    "bearer",
+    "vs_live",
+    "quickstart",
+    "schnellstart",
+    "rate limit"
+   ],
+   "sections": [
+    {
+     "id": "first-request",
+     "title": {
+      "en": "Your first request",
+      "de": "Ihre erste Anfrage"
+     },
+     "content": {
+      "en": "GET /api-keys/self with Authorization: Bearer.",
+      "de": "GET /api-keys/self mit Authorization: Bearer."
+     }
+    },
+    {
+     "id": "conventions",
+     "title": {
+      "en": "Conventions",
+      "de": "Konventionen"
+     },
+     "content": {
+      "en": "Base URL api.vaultscope.de/api/storefront, JSON, 120 requests per minute.",
+      "de": "Basis-URL api.vaultscope.de/api/storefront, JSON, 120 Anfragen pro Minute."
+     }
+    }
+   ]
+  },
+  {
+   "id": "api-keys",
+   "title": {
+    "en": "API keys",
+    "de": "API-Schlüssel"
+   },
+   "category": {
+    "en": "REST API",
+    "de": "REST-API"
+   },
+   "path": "/docs/api/keys",
+   "description": {
+    "en": "Create, store, rotate, and revoke keys; what keys can never do.",
+    "de": "Schlüssel erstellen, aufbewahren, rotieren und widerrufen; was Schlüssel nie dürfen."
+   },
+   "keywords": [
+    "api key",
+    "api-schlüssel",
+    "token",
+    "rotate",
+    "rotieren",
+    "revoke",
+    "widerrufen",
+    "expiry",
+    "ablauf"
+   ],
+   "sections": [
+    {
+     "id": "create-key",
+     "title": {
+      "en": "Create a key",
+      "de": "Schlüssel erstellen"
+     },
+     "content": {
+      "en": "Dashboard → API; up to 25 active keys; shown once.",
+      "de": "Dashboard → API; bis zu 25 aktive Schlüssel; nur einmal angezeigt."
+     }
+    },
+    {
+     "id": "store-key",
+     "title": {
+      "en": "Store it safely",
+      "de": "Sicher aufbewahren"
+     },
+     "content": {
+      "en": "Environment variables or a secret manager.",
+      "de": "Umgebungsvariablen oder Secret-Manager."
+     }
+    },
+    {
+     "id": "rotate-revoke",
+     "title": {
+      "en": "Rotate and revoke",
+      "de": "Rotieren und widerrufen"
+     },
+     "content": {
+      "en": "Create new, deploy, revoke old.",
+      "de": "Neu erstellen, einsetzen, alten widerrufen."
+     }
+    }
+   ]
+  },
+  {
+   "id": "api-permissions",
+   "title": {
+    "en": "Permissions and channels",
+    "de": "Berechtigungen und Kanäle"
+   },
+   "category": {
+    "en": "REST API",
+    "de": "REST-API"
+   },
+   "path": "/docs/api/permissions",
+   "description": {
+    "en": "The 12 permissions, presets, API-only and MCP-only keys, and legacy scopes.",
+    "de": "Die 12 Berechtigungen, Vorlagen, Nur-API- und Nur-MCP-Schlüssel sowie alte Scopes."
+   },
+   "keywords": [
+    "rbac",
+    "permission",
+    "berechtigung",
+    "scope",
+    "role",
+    "rolle",
+    "channel",
+    "kanal",
+    "mcp only",
+    "api only",
+    "preset",
+    "vorlage",
+    "orders:ocd",
+    "full access"
+   ],
+   "sections": [
+    {
+     "id": "permissions",
+     "title": {
+      "en": "Permissions",
+      "de": "Berechtigungen"
+     },
+     "content": {
+      "en": "account, services, ocd, orders, billing and tickets permissions.",
+      "de": "Berechtigungen für Konto, Dienste, OCD, Bestellungen, Abrechnung und Tickets."
+     }
+    },
+    {
+     "id": "presets",
+     "title": {
+      "en": "Presets",
+      "de": "Vorlagen"
+     },
+     "content": {
+      "en": "Read only, Order OCD apps, Operate, Support, MCP only, API only, Full access.",
+      "de": "Nur lesen, OCD bestellen, Betreiben, Support, Nur MCP, Nur API, Vollzugriff."
+     }
+    },
+    {
+     "id": "channels",
+     "title": {
+      "en": "Channels: REST API, MCP, or both",
+      "de": "Kanäle: REST-API, MCP oder beides"
+     },
+     "content": {
+      "en": "MCP-only keys are refused for direct calls.",
+      "de": "Nur-MCP-Schlüssel werden bei direkten Aufrufen abgelehnt."
+     }
+    },
+    {
+     "id": "examples",
+     "title": {
+      "en": "Examples",
+      "de": "Beispiele"
+     },
+     "content": {
+      "en": "Example keys for assistants, pipelines and dashboards.",
+      "de": "Beispielschlüssel für Assistenten, Pipelines und Dashboards."
+     }
+    },
+    {
+     "id": "legacy-scopes",
+     "title": {
+      "en": "Older keys",
+      "de": "Ältere Schlüssel"
+     },
+     "content": {
+      "en": "read, services, support and full bundles.",
+      "de": "Bündel read, services, support und full."
+     }
+    }
+   ]
+  },
+  {
+   "id": "api-orders",
+   "title": {
+    "en": "Orders and checkout links",
+    "de": "Bestellungen und Checkout-Links"
+   },
+   "category": {
+    "en": "REST API",
+    "de": "REST-API"
+   },
+   "path": "/docs/api/orders",
+   "description": {
+    "en": "Order OCD apps and other products with a key; how paid orders become checkout links.",
+    "de": "OCD-Apps und andere Produkte per Schlüssel bestellen; wie bezahlte Bestellungen zu Checkout-Links werden."
+   },
+   "keywords": [
+    "order",
+    "bestellung",
+    "checkout",
+    "402",
+    "payment required",
+    "checkout_url",
+    "orders:create"
+   ],
+   "sections": [
+    {
+     "id": "flow",
+     "title": {
+      "en": "How it works",
+      "de": "Ablauf"
+     },
+     "content": {
+      "en": "Free orders start immediately; paid orders return a checkout link.",
+      "de": "Kostenlose Bestellungen starten sofort; bezahlte liefern einen Checkout-Link."
+     }
+    },
+    {
+     "id": "request",
+     "title": {
+      "en": "Request",
+      "de": "Anfrage"
+     },
+     "content": {
+      "en": "POST /orders with product_id, billing_cycle, config.",
+      "de": "POST /orders mit product_id, billing_cycle, config."
+     }
+    },
+    {
+     "id": "payment-required",
+     "title": {
+      "en": "The 402 response",
+      "de": "Die 402-Antwort"
+     },
+     "content": {
+      "en": "checkout_url valid 24 hours.",
+      "de": "checkout_url 24 Stunden gültig."
+     }
+    },
+    {
+     "id": "narrowing",
+     "title": {
+      "en": "orders:ocd vs orders:create",
+      "de": "orders:ocd vs. orders:create"
+     },
+     "content": {
+      "en": "orders:ocd is limited to OCD products.",
+      "de": "orders:ocd ist auf OCD-Produkte beschränkt."
+     }
+    }
+   ]
+  },
+  {
+   "id": "api-reference",
+   "title": {
+    "en": "Endpoint reference",
+    "de": "Endpunkt-Referenz"
+   },
+   "category": {
+    "en": "REST API",
+    "de": "REST-API"
+   },
+   "path": "/docs/api/reference",
+   "description": {
+    "en": "Every endpoint a key can call, with the permission it needs.",
+    "de": "Jeder Endpunkt, den ein Schlüssel aufrufen kann, mit der nötigen Berechtigung."
+   },
+   "keywords": [
+    "endpoint",
+    "endpunkt",
+    "reference",
+    "referenz",
+    "get",
+    "post",
+    "put",
+    "delete",
+    "/services",
+    "/ocd",
+    "/tickets",
+    "/invoices",
+    "openapi",
+    "swagger",
+    "postman",
+    "spec"
+   ],
+   "sections": [
+    {
+     "id": "key",
+     "title": {
+      "en": "Key and account",
+      "de": "Schlüssel und Konto"
+     },
+     "content": {
+      "en": "/api-keys/self, /profile, /activity.",
+      "de": "/api-keys/self, /profile, /activity."
+     }
+    },
+    {
+     "id": "catalog",
+     "title": {
+      "en": "Catalog (any key)",
+      "de": "Katalog (jeder Schlüssel)"
+     },
+     "content": {
+      "en": "/catalog, /ocd/apps, /ocd/games.",
+      "de": "/catalog, /ocd/apps, /ocd/games."
+     }
+    },
+    {
+     "id": "services",
+     "title": {
+      "en": "Services",
+      "de": "Dienste"
+     },
+     "content": {
+      "en": "/services and power actions.",
+      "de": "/services und Power-Aktionen."
+     }
+    },
+    {
+     "id": "ocd",
+     "title": {
+      "en": "OCD",
+      "de": "OCD"
+     },
+     "content": {
+      "en": "Logs, env, databases, groups, nodes, domains, export.",
+      "de": "Logs, Env, Datenbanken, Gruppen, Nodes, Domains, Export."
+     }
+    },
+    {
+     "id": "orders",
+     "title": {
+      "en": "Orders",
+      "de": "Bestellungen"
+     },
+     "content": {
+      "en": "POST /orders, dedicated quotes.",
+      "de": "POST /orders, dedizierte Angebote."
+     }
+    },
+    {
+     "id": "billing",
+     "title": {
+      "en": "Billing",
+      "de": "Abrechnung"
+     },
+     "content": {
+      "en": "/billing, /invoices, invoice payments.",
+      "de": "/billing, /invoices, Rechnungszahlungen."
+     }
+    },
+    {
+     "id": "tickets",
+     "title": {
+      "en": "Support tickets",
+      "de": "Support-Tickets"
+     },
+     "content": {
+      "en": "/tickets and messages.",
+      "de": "/tickets und Nachrichten."
+     }
+    },
+    {
+     "id": "browser-only",
+     "title": {
+      "en": "Browser login only",
+      "de": "Nur per Browser-Anmeldung"
+     },
+     "content": {
+      "en": "Endpoints that refuse API keys.",
+      "de": "Endpunkte, die API-Schlüssel ablehnen."
+     }
+    }
+   ]
+  },
+  {
+   "id": "api-errors",
+   "title": {
+    "en": "Errors and limits",
+    "de": "Fehler und Limits"
+   },
+   "category": {
+    "en": "REST API",
+    "de": "REST-API"
+   },
+   "path": "/docs/api/errors",
+   "description": {
+    "en": "Status codes, error bodies, retries, and request limits.",
+    "de": "Statuscodes, Fehlerantworten, Wiederholungen und Anfragelimits."
+   },
+   "keywords": [
+    "error",
+    "fehler",
+    "400",
+    "401",
+    "402",
+    "403",
+    "404",
+    "429",
+    "retry",
+    "backoff"
+   ],
+   "sections": [
+    {
+     "id": "format",
+     "title": {
+      "en": "Error format",
+      "de": "Fehlerformat"
+     },
+     "content": {
+      "en": "{\"error\": \"...\"}",
+      "de": "{\"error\": \"...\"}"
+     }
+    },
+    {
+     "id": "status-codes",
+     "title": {
+      "en": "Status codes",
+      "de": "Statuscodes"
+     },
+     "content": {
+      "en": "400, 401, 402, 403, 404, 429, 5xx.",
+      "de": "400, 401, 402, 403, 404, 429, 5xx."
+     }
+    },
+    {
+     "id": "forbidden-messages",
+     "title": {
+      "en": "403 messages",
+      "de": "403-Meldungen"
+     },
+     "content": {
+      "en": "Permission, channel and order restriction messages.",
+      "de": "Meldungen zu Berechtigung, Kanal und Bestellbeschränkung."
+     }
+    },
+    {
+     "id": "retries",
+     "title": {
+      "en": "Retries",
+      "de": "Wiederholungen"
+     },
+     "content": {
+      "en": "Exponential backoff; orders are not idempotent.",
+      "de": "Exponentieller Backoff; Bestellungen sind nicht idempotent."
+     }
+    }
+   ]
+  },
+  {
+   "id": "mcp",
+   "title": {
+    "en": "MCP overview",
+    "de": "MCP-Überblick"
+   },
+   "category": {
+    "en": "MCP server",
+    "de": "MCP-Server"
+   },
+   "path": "/docs/mcp",
+   "description": {
+    "en": "What AI assistants can do with VaultScope through MCP, with and without a key.",
+    "de": "Was KI-Assistenten über MCP mit VaultScope tun können, mit und ohne Schlüssel."
+   },
+   "keywords": [
+    "mcp",
+    "model context protocol",
+    "ai",
+    "ki",
+    "assistant",
+    "assistent",
+    "claude",
+    "cursor",
+    "agent",
+    "llm"
+   ],
+   "sections": [
+    {
+     "id": "how-it-works",
+     "title": {
+      "en": "How it works",
+      "de": "So funktioniert es"
+     },
+     "content": {
+      "en": "mcp.vaultscope.dev/mcp over Streamable HTTP; key optional.",
+      "de": "mcp.vaultscope.dev/mcp über Streamable HTTP; Schlüssel optional."
+     }
+    },
+    {
+     "id": "start",
+     "title": {
+      "en": "Start here",
+      "de": "Hier beginnen"
+     },
+     "content": {
+      "en": "Create an MCP-only key, connect, ask who am I.",
+      "de": "Nur-MCP-Schlüssel erstellen, verbinden, „Wer bin ich“ fragen."
+     }
+    }
+   ]
+  },
+  {
+   "id": "mcp-connect",
+   "title": {
+    "en": "Connect a client",
+    "de": "Client verbinden"
+   },
+   "category": {
+    "en": "MCP server",
+    "de": "MCP-Server"
+   },
+   "path": "/docs/mcp/connect",
+   "description": {
+    "en": "Claude, Claude Code, Cursor, VS Code, and any Streamable HTTP or stdio client.",
+    "de": "Claude, Claude Code, Cursor, VS Code und jeder Streamable-HTTP- oder stdio-Client."
+   },
+   "keywords": [
+    "claude code",
+    "claude desktop",
+    "cursor",
+    "vs code",
+    "mcp.json",
+    "mcp-remote",
+    "stdio",
+    "self-host"
+   ],
+   "sections": [
+    {
+     "id": "client-setup",
+     "title": {
+      "en": "Client configuration",
+      "de": "Client-Konfiguration"
+     },
+     "content": {
+      "en": "Claude Code, Claude Desktop, Cursor, VS Code.",
+      "de": "Claude Code, Claude Desktop, Cursor, VS Code."
+     }
+    },
+    {
+     "id": "endpoints",
+     "title": {
+      "en": "Self-hosting (stdio)",
+      "de": "Selbst betreiben (stdio)"
+     },
+     "content": {
+      "en": "VAULTSCOPE_TOKEN needs the api channel.",
+      "de": "VAULTSCOPE_TOKEN braucht den Kanal api."
+     }
+    }
+   ]
+  },
+  {
+   "id": "mcp-tools",
+   "title": {
+    "en": "Tool reference",
+    "de": "Tool-Referenz"
+   },
+   "category": {
+    "en": "MCP server",
+    "de": "MCP-Server"
+   },
+   "path": "/docs/mcp/tools",
+   "description": {
+    "en": "All 29 tools with inputs, the permission each needs, and confirmation rules.",
+    "de": "Alle 29 Tools mit Eingaben, nötiger Berechtigung und Bestätigungsregeln."
+   },
+   "keywords": [
+    "tool",
+    "vaultscope_",
+    "whoami",
+    "order_ocd_app",
+    "service_power",
+    "get_ocd_logs",
+    "create_ticket",
+    "confirm",
+    "reinstall_service",
+    "quote_dedicated"
+   ],
+   "sections": [
+    {
+     "id": "public",
+     "title": {
+      "en": "Catalog and platform",
+      "de": "Katalog und Plattform"
+     },
+     "content": {
+      "en": "list_products, search_ocd_apps, check_tier_compatibility.",
+      "de": "list_products, search_ocd_apps, check_tier_compatibility."
+     }
+    },
+    {
+     "id": "services",
+     "title": {
+      "en": "Services",
+      "de": "Dienste"
+     },
+     "content": {
+      "en": "list_services, get_service, service_power, cancel_service.",
+      "de": "list_services, get_service, service_power, cancel_service."
+     }
+    },
+    {
+     "id": "ocd",
+     "title": {
+      "en": "OCD apps and domains",
+      "de": "OCD-Apps und Domains"
+     },
+     "content": {
+      "en": "Logs, env, groups, nodes, domains.",
+      "de": "Logs, Env, Gruppen, Nodes, Domains."
+     }
+    },
+    {
+     "id": "orders",
+     "title": {
+      "en": "Orders",
+      "de": "Bestellungen"
+     },
+     "content": {
+      "en": "order_ocd_app and order_product return checkout links.",
+      "de": "order_ocd_app und order_product liefern Checkout-Links."
+     }
+    },
+    {
+     "id": "support",
+     "title": {
+      "en": "Support",
+      "de": "Support"
+     },
+     "content": {
+      "en": "list_tickets, create_ticket, reply_ticket.",
+      "de": "list_tickets, create_ticket, reply_ticket."
+     }
+    },
+    {
+     "id": "available-tools",
+     "title": {
+      "en": "Confirmation and safety",
+      "de": "Bestätigung und Sicherheit"
+     },
+     "content": {
+      "en": "confirm: true for stop, kill, cancel and env changes.",
+      "de": "confirm: true für Stopp, Kill, Kündigung und Env-Änderungen."
+     }
+    }
+   ]
+  },
+  {
+   "id": "mcp-resources-prompts",
+   "title": {
+    "en": "Resources and prompts",
+    "de": "Ressourcen und Prompts"
+   },
+   "category": {
+    "en": "MCP server",
+    "de": "MCP-Server"
+   },
+   "path": "/docs/mcp/resources-prompts",
+   "description": {
+    "en": "Read-only resources and the guided prompts for deploying, troubleshooting, and cost reviews.",
+    "de": "Schreibgeschützte Ressourcen und geführte Prompts für Bereitstellung, Fehlersuche und Kostenprüfung."
+   },
+   "keywords": [
+    "resource",
+    "ressource",
+    "prompt",
+    "vaultscope://",
+    "recommend-ocd-stack",
+    "troubleshoot-service",
+    "monthly-cost-review"
+   ],
+   "sections": [
+    {
+     "id": "resources",
+     "title": {
+      "en": "Resources",
+      "de": "Ressourcen"
+     },
+     "content": {
+      "en": "Catalog, templates, overview, account services.",
+      "de": "Katalog, Vorlagen, Überblick, Kontodienste."
+     }
+    },
+    {
+     "id": "prompts",
+     "title": {
+      "en": "Prompts",
+      "de": "Prompts"
+     },
+     "content": {
+      "en": "recommend-ocd-stack, troubleshoot-service, monthly-cost-review.",
+      "de": "recommend-ocd-stack, troubleshoot-service, monthly-cost-review."
+     }
+    }
+   ]
+  },
+  {
+   "id": "mcp-security",
+   "title": {
+    "en": "Security and permissions",
+    "de": "Sicherheit und Berechtigungen"
+   },
+   "category": {
+    "en": "MCP server",
+    "de": "MCP-Server"
+   },
+   "path": "/docs/mcp/security",
+   "description": {
+    "en": "Choosing a key for an assistant, MCP-only keys, confirmations, and what is never exposed.",
+    "de": "Schlüssel für einen Assistenten wählen, Nur-MCP-Schlüssel, Bestätigungen und was nie preisgegeben wird."
+   },
+   "keywords": [
+    "security",
+    "sicherheit",
+    "prompt injection",
+    "least privilege",
+    "redaction"
+   ],
+   "sections": [
+    {
+     "id": "layers",
+     "title": {
+      "en": "Layers of protection",
+      "de": "Schutzebenen"
+     },
+     "content": {
+      "en": "Permissions, channels, confirmation, checkout links, redaction.",
+      "de": "Berechtigungen, Kanäle, Bestätigung, Checkout-Links, Schwärzung."
+     }
+    },
+    {
+     "id": "prompt-injection",
+     "title": {
+      "en": "Untrusted content",
+      "de": "Nicht vertrauenswürdige Inhalte"
+     },
+     "content": {
+      "en": "Keep keys narrow.",
+      "de": "Schlüssel eng halten."
+     }
+    },
+    {
+     "id": "checklist",
+     "title": {
+      "en": "Checklist",
+      "de": "Checkliste"
+     },
+     "content": {
+      "en": "One key per assistant, MCP only, expiry.",
+      "de": "Ein Schlüssel pro Assistent, nur MCP, Ablaufdatum."
+     }
+    }
+   ]
+  },
+  {
+   "id": "mcp-examples",
+   "title": {
+    "en": "Example workflows",
+    "de": "Beispiel-Abläufe"
+   },
+   "category": {
+    "en": "MCP server",
+    "de": "MCP-Server"
+   },
+   "path": "/docs/mcp/examples",
+   "description": {
+    "en": "Deploy an app, fix a broken service, add a domain, and review costs with an assistant.",
+    "de": "App bereitstellen, defekten Dienst reparieren, Domain hinzufügen und Kosten prüfen mit einem Assistenten."
+   },
+   "keywords": [
+    "example",
+    "beispiel",
+    "prompt",
+    "deploy",
+    "troubleshoot",
+    "costs",
+    "kosten"
+   ],
+   "sections": [
+    {
+     "id": "deploy",
+     "title": {
+      "en": "Deploy an app",
+      "de": "App bereitstellen"
+     },
+     "content": {
+      "en": "Uptime Kuma on the smallest tier.",
+      "de": "Uptime Kuma im kleinsten Tarif."
+     }
+    },
+    {
+     "id": "troubleshoot",
+     "title": {
+      "en": "Find out why an app is down",
+      "de": "Herausfinden, warum eine App ausgefallen ist"
+     },
+     "content": {
+      "en": "Logs and state.",
+      "de": "Logs und Status."
+     }
+    },
+    {
+     "id": "env",
+     "title": {
+      "en": "Change a setting and restart",
+      "de": "Einstellung ändern und neu starten"
+     },
+     "content": {
+      "en": "update_ocd_env then restart.",
+      "de": "update_ocd_env, dann Neustart."
+     }
+    },
+    {
+     "id": "domain",
+     "title": {
+      "en": "Connect a domain",
+      "de": "Domain verbinden"
+     },
+     "content": {
+      "en": "add_ocd_domain and verify_ocd_domain.",
+      "de": "add_ocd_domain und verify_ocd_domain."
+     }
+    },
+    {
+     "id": "costs",
+     "title": {
+      "en": "Review costs",
+      "de": "Kosten prüfen"
+     },
+     "content": {
+      "en": "billing_overview and list_invoices.",
+      "de": "billing_overview und list_invoices."
+     }
+    },
+    {
+     "id": "ticket",
+     "title": {
+      "en": "File a ticket with evidence",
+      "de": "Ticket mit Belegen anlegen"
+     },
+     "content": {
+      "en": "get_ocd_logs and create_ticket.",
+      "de": "get_ocd_logs und create_ticket."
+     }
+    }
+   ]
+  }
+ ]
+}
