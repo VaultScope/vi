@@ -6,7 +6,7 @@
 - Test: `npm test` (vitest, no network)
 - Typecheck: `npm run typecheck`
 - Build: `npm run build` (`tsc -p tsconfig.build.json` → `dist/`)
-- Register slash commands: `npm run register` (dev guild if `DISCORD_DEV_GUILD_ID` is set, else global)
+- Slash commands sync on every start (`src/lib/sync.ts`: dev guild if `DISCORD_DEV_GUILD_ID` is set, else global); `npm run register` does the same without starting the bot
 - New keyring for account commands: `npm run keygen` (prints `VI_KEYRING=...`)
 - Node 24.7+ (ML-KEM `crypto.encapsulate`, `node:sqlite`)
 

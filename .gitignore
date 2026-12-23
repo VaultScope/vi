@@ -3,3 +3,5 @@ dist
 .env
 coverage
 data/
+# Upload archives contain .env and data/.
+*.zip

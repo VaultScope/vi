@@ -68,6 +68,8 @@ Register the slash commands after any command change:
 npm run register
 ```
 
+The bot compares Discord's command list with its own on every start and replaces it when they differ, so `npm run register` is only needed to do that without starting the bot. In global mode it also removes per-server commands left over from testing.
+
 With `DISCORD_DEV_GUILD_ID` set, commands register on that server only and appear at once. Without it they register globally, which can take up to an hour.
 
 ## Development
@@ -100,7 +102,7 @@ npm run build      # compile to dist/
 ```powershell
 docker compose run --rm vi node dist/keygen.js     # once: put the printed VI_KEYRING in .env
 docker compose up -d --build
-docker compose run --rm vi node dist/register.js   # register commands
+# Commands are registered on every start; check `docker compose logs vi` to see the result.
 ```
 
 The health endpoint is published on `127.0.0.1:3005`. It returns 200 once the bot is connected to Discord. Sealed keys live in the `vi-data` volume.

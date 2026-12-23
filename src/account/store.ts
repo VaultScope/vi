@@ -51,6 +51,11 @@ export class KeyStore {
         return Number(this.db.prepare("DELETE FROM connected_keys WHERE discord_user_id = ?").run(discordUserId).changes) > 0;
     }
 
+    /** How many members have a key connected. */
+    count(): number {
+        return Number((this.db.prepare("SELECT COUNT(*) AS n FROM connected_keys").get() as { n: number }).n);
+    }
+
     /** Raw sealed value, for tests. */
     sealedFor(discordUserId: string): string | undefined {
         const row = this.db.prepare("SELECT sealed_key FROM connected_keys WHERE discord_user_id = ?").get(discordUserId) as
