@@ -7,7 +7,6 @@ export function langOf(locale: string | null | undefined): Lang {
 }
 
 const en = {
-    kickerDocs: (c: string) => `📘 VaultScope Docs · ${c}`,
     kickerProducts: "🛒 VaultScope",
     kickerApps: (c: string) => `📦 OCD App Store · ${c}`,
     kickerGames: "🎮 VaultScope Game Servers",
@@ -25,14 +24,24 @@ const en = {
     updated: (ts: number) => `Updated <t:${ts}:R>`,
     by: (name: string) => `by ${name}`,
     unreachable: "I can't reach VaultScope right now. Please try again in a minute.",
-    docsTitlePrefix: "Docs - ",
-    docsCategory: "Category",
-    docsOnThisPage: "On this page",
-    docsOpen: "Open docs",
-    docsMore: "Other matches",
-    docsNoMatch: (q: string) => `No docs page matches **${q}**. Browse all pages:`,
-    docsAll: "All docs",
-    docsUnavailable: "The docs index isn't available right now. Browse the docs here:",
+    onThisPage: "On this page",
+    otherMatches: "Other matches",
+    docs: {
+        kicker: (c: string) => `📘 VaultScope Docs · ${c}`,
+        titlePrefix: "Docs - ",
+        open: "Open docs",
+        all: "All docs",
+        noMatch: (q: string) => `No docs page matches **${q}**. Browse all pages:`,
+        unavailable: "The docs aren't available right now. Browse them here:",
+    },
+    kb: {
+        kicker: (c: string) => `📗 VaultScope Knowledgebase · ${c}`,
+        titlePrefix: "Knowledgebase - ",
+        open: "Open article",
+        all: "All articles",
+        noMatch: (q: string) => `No article matches **${q}**. Browse all pages:`,
+        unavailable: "The knowledgebase isn't available right now. Browse it here:",
+    },
     productsTitle: "VaultScope products",
     productsCategoryTitle: (c: string) => `VaultScope products - ${c}`,
     productsEmpty: "No products in this category right now.",
@@ -75,7 +84,8 @@ const en = {
     helpTitle: "Vi - VaultScope's Discord bot",
     helpIntro: "Ask me about VaultScope. Connect your own API key with `/connect` to see your services and invoices; those replies are only visible to you.",
     helpCommands: {
-        docs: "Search every docs page and get a link and summary",
+        docs: "Search the docs",
+        kb: "Search the knowledgebase: games, apps and fixes",
         products: "Products and starting prices",
         apps: "Look up an OCD app",
         games: "Look up a game server type",
@@ -92,13 +102,16 @@ const en = {
     linkSite: "Website",
     linkDashboard: "Dashboard",
     linkDocs: "Docs",
+    linkKb: "Knowledgebase",
     linkStatus: "Status",
 };
 
 export type Strings = typeof en;
 
+/** The two searchable sites. */
+export type SiteKind = "docs" | "kb";
+
 const de: Strings = {
-    kickerDocs: (c: string) => `📘 VaultScope Docs · ${c}`,
     kickerProducts: "🛒 VaultScope",
     kickerApps: (c: string) => `📦 OCD App Store · ${c}`,
     kickerGames: "🎮 VaultScope Gameserver",
@@ -116,14 +129,24 @@ const de: Strings = {
     updated: (ts: number) => `Aktualisiert <t:${ts}:R>`,
     by: (name: string) => `von ${name}`,
     unreachable: "Ich erreiche VaultScope gerade nicht. Bitte versuch es in einer Minute erneut.",
-    docsTitlePrefix: "Docs - ",
-    docsCategory: "Bereich",
-    docsOnThisPage: "Auf dieser Seite",
-    docsOpen: "Docs öffnen",
-    docsMore: "Weitere Treffer",
-    docsNoMatch: (q: string) => `Keine Docs-Seite passt zu **${q}**. Alle Seiten:`,
-    docsAll: "Alle Docs",
-    docsUnavailable: "Der Docs-Index ist gerade nicht verfügbar. Hier geht's zu den Docs:",
+    onThisPage: "Auf dieser Seite",
+    otherMatches: "Weitere Treffer",
+    docs: {
+        kicker: (c: string) => `📘 VaultScope Docs · ${c}`,
+        titlePrefix: "Docs - ",
+        open: "Docs öffnen",
+        all: "Alle Docs",
+        noMatch: (q: string) => `Keine Docs-Seite passt zu **${q}**. Alle Seiten:`,
+        unavailable: "Die Docs sind gerade nicht verfügbar. Hier geht's zu den Docs:",
+    },
+    kb: {
+        kicker: (c: string) => `📗 VaultScope Wissensdatenbank · ${c}`,
+        titlePrefix: "Wissensdatenbank - ",
+        open: "Artikel öffnen",
+        all: "Alle Artikel",
+        noMatch: (q: string) => `Kein Artikel passt zu **${q}**. Alle Seiten:`,
+        unavailable: "Die Wissensdatenbank ist gerade nicht verfügbar. Hier geht's direkt hin:",
+    },
     productsTitle: "VaultScope-Produkte",
     productsCategoryTitle: (c: string) => `VaultScope-Produkte - ${c}`,
     productsEmpty: "In dieser Kategorie gibt es gerade keine Produkte.",
@@ -166,7 +189,8 @@ const de: Strings = {
     helpTitle: "Vi - der Discord-Bot von VaultScope",
     helpIntro: "Frag mich zu VaultScope. Verbinde mit `/connect` deinen eigenen API-Schlüssel, um deine Dienste und Rechnungen zu sehen; diese Antworten siehst nur du.",
     helpCommands: {
-        docs: "Alle Docs-Seiten durchsuchen, mit Link und Zusammenfassung",
+        docs: "Die Docs durchsuchen",
+        kb: "Wissensdatenbank: Spiele, Apps und Fehlerbehebung",
         products: "Produkte und Startpreise",
         apps: "Eine OCD-App nachschlagen",
         games: "Einen Gameserver-Typ nachschlagen",
@@ -183,6 +207,7 @@ const de: Strings = {
     linkSite: "Website",
     linkDashboard: "Dashboard",
     linkDocs: "Docs",
+    linkKb: "Wissensdatenbank",
     linkStatus: "Status",
 };
 

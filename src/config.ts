@@ -33,13 +33,10 @@ const schema = z.object({
         .optional()
         .transform((s) => (s ? s.replace(/\/+$/, "") : undefined))
         .pipe(z.url({ protocol: /^https?$/ }).optional()),
-    /** Where /docs reads the index; default <VAULTSCOPE_SITE_URL>/docs-index.json. Links always use the site URL. */
-    DOCS_INDEX_URL: z
-        .string()
-        .trim()
-        .optional()
-        .transform((s) => (s ? s : undefined))
-        .pipe(z.url({ protocol: /^https?$/ }).optional()),
+    /** The site /docs searches, through its sitemap.xml. */
+    DOCS_URL: url("https://docs.vaultscope.de"),
+    /** The site /kb searches, through its sitemap.xml. */
+    KB_URL: url("https://kb.vaultscope.de"),
     /**
      * Keyring that seals members' API keys (ML-KEM-768 + X25519). Generate one with
      * `npm run keygen`. Without it the account commands reply that they are not set up.
@@ -72,18 +69,20 @@ export interface PublicLinks {
     apiUrl: string;
     siteUrl: string;
     statusPageUrl: string;
-    docsIndexUrl: string;
+    docsUrl: string;
+    kbUrl: string;
     blogApiUrl: string;
 }
 
 export function publicLinks(
-    c: Pick<Config, "VAULTSCOPE_API_URL" | "VAULTSCOPE_SITE_URL" | "STATUS_PAGE_URL" | "DOCS_INDEX_URL" | "BLOG_API_URL">,
+    c: Pick<Config, "VAULTSCOPE_API_URL" | "VAULTSCOPE_SITE_URL" | "STATUS_PAGE_URL" | "DOCS_URL" | "KB_URL" | "BLOG_API_URL">,
 ): PublicLinks {
     return {
         apiUrl: c.VAULTSCOPE_API_URL,
         siteUrl: c.VAULTSCOPE_SITE_URL,
         statusPageUrl: c.STATUS_PAGE_URL,
-        docsIndexUrl: c.DOCS_INDEX_URL ?? `${c.VAULTSCOPE_SITE_URL}/docs-index.json`,
+        docsUrl: c.DOCS_URL,
+        kbUrl: c.KB_URL,
         blogApiUrl: c.BLOG_API_URL ?? c.VAULTSCOPE_API_URL,
     };
 }

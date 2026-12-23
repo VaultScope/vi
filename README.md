@@ -4,7 +4,8 @@ Vi is VaultScope's Discord bot. It answers questions about VaultScope in English
 
 | Command | What it does |
 |---|---|
-| `/docs query` | Searches every docs page (autocomplete on titles) and replies with **Docs - &lt;page title&gt;**, a link to the page, its summary and its sections |
+| `/docs query` | Searches [docs.vaultscope.de](https://docs.vaultscope.de) (autocomplete) and replies with the page, its summary, its sections and other matches |
+| `/kb query` | The same for [kb.vaultscope.de](https://kb.vaultscope.de): games, apps and common problems |
 | `/products [category]` | Products and starting prices, or the plans of one category |
 | `/apps app` | An OCD app: licence, smallest tier, minimum specs, version |
 | `/games game` | A game server type: minimums and the smallest plan that runs it |
@@ -13,7 +14,9 @@ Vi is VaultScope's Discord bot. It answers questions about VaultScope in English
 | `/blog` | The five latest blog posts |
 | `/help` | Commands and links |
 
-These commands read public data only: the storefront API, `vaultscope.de/docs-index.json` and the status page.
+These commands read public data only: the storefront API, the two sites above and the status page.
+
+`/docs` and `/kb` find the pages through each site's `sitemap.xml` and read their titles, descriptions and headings. They refresh hourly; a changed page is picked up at the next refresh, or within six hours if it changed twice on one day. Both sites are in English, so German members get German labels with English content.
 
 ### Account commands
 
@@ -82,10 +85,11 @@ npm run build      # compile to dist/
 | `DISCORD_APP_ID` | required | Application ID |
 | `DISCORD_DEV_GUILD_ID` | unset | Register commands on one server only |
 | `VAULTSCOPE_API_URL` | `https://api.vaultscope.de/api` | Storefront API |
-| `VAULTSCOPE_SITE_URL` | `https://vaultscope.de` | Links and `docs-index.json` |
+| `VAULTSCOPE_SITE_URL` | `https://vaultscope.de` | Storefront links and the logo |
 | `STATUS_PAGE_URL` | `https://status.vaultscope.de/status/vs` | Uptime Kuma status page |
 | `BLOG_API_URL` | `VAULTSCOPE_API_URL` | Where `/blog` reads posts, e.g. the public API when running against a local VAMOS without posts |
-| `DOCS_INDEX_URL` | `<VAULTSCOPE_SITE_URL>/docs-index.json` | Where `/docs` reads its index (links still use the site URL), e.g. `http://localhost:5173/docs-index.json` |
+| `DOCS_URL` | `https://docs.vaultscope.de` | Site `/docs` searches, e.g. `http://localhost:4000` |
+| `KB_URL` | `https://kb.vaultscope.de` | Site `/kb` searches, e.g. `http://localhost:4001` |
 | `VI_KEYRING` | unset | Keyring for stored API keys (`npm run keygen`). Unset: account commands reply that they are not set up |
 | `DATA_DIR` | `./data` (Docker: `/app/data`) | Where `vi.sqlite` with the sealed keys lives |
 | `PORT` | `3000` | `GET /health` for the container healthcheck |

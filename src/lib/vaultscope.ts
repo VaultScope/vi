@@ -4,7 +4,7 @@
  * the storefront rate limit (120 requests per minute per IP).
  */
 import { TtlCache } from "./cache.js";
-import { fetchJson, type FetchJsonOptions } from "./http.js";
+import { fetchJson, type FetchOptions } from "./http.js";
 
 /** Prices are decimal strings in EUR, e.g. "5.99". */
 export interface Product {
@@ -95,7 +95,7 @@ export class VaultScopePublic {
     constructor(
         private readonly apiUrl: string,
         private readonly statusPageUrl: string,
-        private readonly http: FetchJsonOptions = {},
+        private readonly http: FetchOptions = {},
         private readonly blogApiUrl: string = apiUrl,
     ) {
         this.products = new TtlCache(FIVE_MINUTES, () => this.get<Product[]>("/storefront/catalog").then((v) => asArray(v)));

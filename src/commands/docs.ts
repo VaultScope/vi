@@ -1,99 +1,130 @@
 import { MessageFlags, SlashCommandBuilder } from "discord.js";
 
-import { autocompleteChoices, findExact, resolve, searchDocs, summaryOf, type DocArticle, type IndexArticle } from "../docs/search.js";
+import type { Article, Section } from "../docs/page.js";
+import { autocompleteChoices, findExact, search } from "../docs/search.js";
 import { WARN_COLOR, escapeMd } from "../lib/embeds.js";
-import { langOf, sitePath, t, type Lang } from "../lib/i18n.js";
+import { langOf, t, type Lang, type SiteKind } from "../lib/i18n.js";
 import { Card, markUrl, notice, type V2Reply } from "../lib/layout.js";
 import log from "../logger.js";
-import type { Command } from "./types.js";
+import type { Command, Context } from "./types.js";
 
-/** The title every docs reply carries: "Docs - <page title>". */
-export function docsTitle(a: DocArticle, lang: Lang): string {
-    return `${t(lang).docsTitlePrefix}${a.title}`;
+export interface SiteLinks {
+    /** The searched site, e.g. https://kb.vaultscope.de. */
+    baseUrl: string;
+    /** The storefront, for the logo. */
+    siteUrl: string;
 }
 
-/** One docs page: header with title, summary and logo, its sections, and buttons. */
-export function docsCard(a: DocArticle, more: DocArticle[], lang: Lang, siteUrl: string): V2Reply {
-    const s = t(lang);
-    const url = sitePath(siteUrl, a.path, lang);
+/** One page: header with title, summary and logo, its sections, and buttons. */
+export function pageCard(kind: SiteKind, a: Article, section: Section | undefined, more: Article[], lang: Lang, links: SiteLinks): V2Reply {
+    const s = t(lang)[kind];
+    const url = `${links.baseUrl}${a.path}`;
+    const anchor = (sec: Section) => `${url}#${encodeURIComponent(sec.id)}`;
     const card = new Card().header({
-        kicker: s.kickerDocs(escapeMd(a.category)),
-        title: escapeMd(docsTitle(a, lang)),
-        lead: escapeMd(summaryOf(a)),
-        thumbnail: markUrl(siteUrl),
+        kicker: s.kicker(escapeMd(a.category)),
+        title: escapeMd(`${s.titlePrefix}${a.title}`),
+        lead: escapeMd(a.description),
+        thumbnail: markUrl(links.siteUrl),
         thumbnailAlt: "VaultScope",
     });
-    const sections = a.sections.slice(0, 5).map((sec) => `- [${escapeMd(sec.title)}](${url}#${encodeURIComponent(sec.id)})`);
-    if (sections.length) card.divider().text(`**${s.docsOnThisPage}**\n${sections.join("\n")}`);
+    // The matching section is listed first, so it is never cut off.
+    const sections = [...(section ? [section] : []), ...a.sections.filter((sec) => sec.id !== section?.id)]
+        .slice(0, 5)
+        .map((sec) => `- [${escapeMd(sec.title)}](${anchor(sec)})`);
+    if (sections.length) card.divider().text(`**${t(lang).onThisPage}**\n${sections.join("\n")}`);
     if (more.length) {
-        card.divider().text(`**${s.docsMore}**\n${more.map((m) => `- [${escapeMd(m.title)}](${sitePath(siteUrl, m.path, lang)}) · *${escapeMd(m.category)}*`).join("\n")}`);
+        card.divider().text(`**${t(lang).otherMatches}**\n${more.map((m) => `- [${escapeMd(m.title)}](${links.baseUrl}${m.path}) · *${escapeMd(m.category)}*`).join("\n")}`);
     }
     return card
         .gap()
         .buttons([
-            { label: s.docsOpen, url, emoji: "📖" },
-            { label: s.docsAll, url: sitePath(siteUrl, "/docs", lang) },
+            { label: s.open, url: section ? anchor(section) : url, emoji: "📖" },
+            { label: s.all, url: links.baseUrl },
         ])
-        .footer(`vaultscope.de${lang === "de" ? "/de" : ""}${a.path}`)
+        .footer(`${new URL(links.baseUrl).host}${a.path}`)
         .done();
 }
 
-/** Builds the reply for a query: an autocomplete pick, an exact title, or the best search match. */
-export function docsReply(index: readonly IndexArticle[], query: string, lang: Lang, siteUrl: string): V2Reply {
-    const s = t(lang);
+/** The reply for a query: an autocomplete pick, an exact title, or the best search match. */
+export function searchReply(kind: SiteKind, index: readonly Article[], query: string, lang: Lang, links: SiteLinks): V2Reply {
+    const s = t(lang)[kind];
     const exact = findExact(index, query);
-    if (exact) return docsCard(resolve(exact, lang), [], lang, siteUrl);
-    const matches = searchDocs(index, query, lang);
-    const best = matches[0]?.article;
+    if (exact) return pageCard(kind, exact, undefined, [], lang, links);
+    const matches = search(index, query);
+    const best = matches[0];
     if (!best) {
-        return notice(`🔎 ${s.docsNoMatch(escapeMd(query.slice(0, 100)))}`, WARN_COLOR, [{ label: s.docsAll, url: sitePath(siteUrl, "/docs", lang) }]);
+        return notice(`🔎 ${s.noMatch(escapeMd(query.slice(0, 100)))}`, WARN_COLOR, [{ label: s.all, url: links.baseUrl }]);
     }
-    return docsCard(best, matches.slice(1, 4).map((m) => m.article), lang, siteUrl);
+    return pageCard(kind, best.article, best.section, matches.slice(1, 4).map((m) => m.article), lang, links);
 }
 
-export const docs: Command = {
-    data: new SlashCommandBuilder()
-        .setName("docs")
-        .setDescription("Search the VaultScope docs")
-        .setDescriptionLocalizations({ de: "Die VaultScope-Docs durchsuchen" })
-        .addStringOption((o) =>
-            o
-                .setName("query")
-                .setNameLocalizations({ de: "suche" })
-                .setDescription("Page title or topic, e.g. getting started, 2fa, sftp")
-                .setDescriptionLocalizations({ de: "Seitentitel oder Thema, z. B. loslegen, 2fa, sftp" })
-                .setRequired(true)
-                .setMaxLength(100)
-                .setAutocomplete(true),
-        )
-        .addBooleanOption((o) =>
-            o
-                .setName("private")
-                .setNameLocalizations({ de: "privat" })
-                .setDescription("Only you see the answer")
-                .setDescriptionLocalizations({ de: "Nur du siehst die Antwort" }),
-        ),
+interface SearchCommandOptions {
+    name: string;
+    kind: SiteKind;
+    description: { en: string; de: string };
+    example: { en: string; de: string };
+}
 
-    async autocomplete(interaction, ctx) {
-        const lang = langOf(interaction.locale);
-        const focused = String(interaction.options.getFocused() ?? "");
-        await interaction.respond(autocompleteChoices(ctx.docs.current(), focused, lang));
-    },
+function searchCommand({ name, kind, description, example }: SearchCommandOptions): Command {
+    const site = (ctx: Context) => ctx[kind];
+    return {
+        data: new SlashCommandBuilder()
+            .setName(name)
+            .setDescription(description.en)
+            .setDescriptionLocalizations({ de: description.de })
+            .addStringOption((o) =>
+                o
+                    .setName("query")
+                    .setNameLocalizations({ de: "suche" })
+                    .setDescription(example.en)
+                    .setDescriptionLocalizations({ de: example.de })
+                    .setRequired(true)
+                    .setMaxLength(100)
+                    .setAutocomplete(true),
+            )
+            .addBooleanOption((o) =>
+                o
+                    .setName("private")
+                    .setNameLocalizations({ de: "privat" })
+                    .setDescription("Only you see the answer")
+                    .setDescriptionLocalizations({ de: "Nur du siehst die Antwort" }),
+            ),
 
-    async execute(interaction, ctx) {
-        const lang = langOf(interaction.locale);
-        const s = t(lang);
-        const query = interaction.options.getString("query", true);
-        const ephemeral = interaction.options.getBoolean("private") ?? false;
-        await interaction.deferReply(ephemeral ? { flags: MessageFlags.Ephemeral } : {});
-        let index: IndexArticle[];
-        try {
-            index = await ctx.docs.get();
-        } catch (error) {
-            log.warn("Docs index unavailable", error);
-            await interaction.editReply(notice(`⚠️ ${s.docsUnavailable}`, WARN_COLOR, [{ label: s.docsAll, url: sitePath(ctx.links.siteUrl, "/docs", lang) }]));
-            return;
-        }
-        await interaction.editReply(docsReply(index, query, lang, ctx.links.siteUrl));
-    },
-};
+        async autocomplete(interaction, ctx) {
+            const focused = String(interaction.options.getFocused() ?? "");
+            await interaction.respond(autocompleteChoices(site(ctx).current(), focused));
+        },
+
+        async execute(interaction, ctx) {
+            const lang = langOf(interaction.locale);
+            const s = t(lang)[kind];
+            const query = interaction.options.getString("query", true);
+            const ephemeral = interaction.options.getBoolean("private") ?? false;
+            await interaction.deferReply(ephemeral ? { flags: MessageFlags.Ephemeral } : {});
+            const { baseUrl } = site(ctx);
+            let index: Article[];
+            try {
+                index = await site(ctx).get();
+            } catch (error) {
+                log.warn(`${baseUrl} unavailable`, error);
+                await interaction.editReply(notice(`⚠️ ${s.unavailable}`, WARN_COLOR, [{ label: s.all, url: baseUrl }]));
+                return;
+            }
+            await interaction.editReply(searchReply(kind, index, query, lang, { baseUrl, siteUrl: ctx.links.siteUrl }));
+        },
+    };
+}
+
+export const docs = searchCommand({
+    name: "docs",
+    kind: "docs",
+    description: { en: "Search the VaultScope docs", de: "Die VaultScope-Docs durchsuchen" },
+    example: { en: "Page title or topic, e.g. api keys, invoices, sftp", de: "Seitentitel oder Thema (englisch), z. B. api keys, invoices" },
+});
+
+export const kb = searchCommand({
+    name: "kb",
+    kind: "kb",
+    description: { en: "Search the VaultScope knowledgebase", de: "Die VaultScope-Wissensdatenbank durchsuchen" },
+    example: { en: "Game, app or problem, e.g. satisfactory mods, minecraft lag", de: "Spiel, App oder Problem (englisch), z. B. minecraft lag" },
+});

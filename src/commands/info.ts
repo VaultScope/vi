@@ -7,6 +7,7 @@ import { langOf, sitePath, t, type Lang } from "../lib/i18n.js";
 import { Card, markUrl, type V2Reply } from "../lib/layout.js";
 import type { BlogPost, MonitorState, Product, StatusSummary } from "../lib/vaultscope.js";
 import { replyUnreachable } from "./util.js";
+import type { PublicLinks } from "../config.js";
 import type { Command } from "./types.js";
 
 const TIER_ICONS: Record<string, string> = { starter: "🌱", standard: "⚡", pro: "🚀" };
@@ -104,9 +105,10 @@ export function blogReply(posts: readonly BlogPost[], lang: Lang, siteUrl: strin
         .done();
 }
 
-export function helpReply(lang: Lang, siteUrl: string, statusPageUrl: string): V2Reply {
+export function helpReply(lang: Lang, links: Pick<PublicLinks, "siteUrl" | "statusPageUrl" | "docsUrl" | "kbUrl">): V2Reply {
+    const { siteUrl, statusPageUrl } = links;
     const s = t(lang);
-    const icons: Record<string, string> = { docs: "📘", products: "🛒", apps: "📦", games: "🎮", pricing: "💶", status: "📡", blog: "📰", help: "❓", connect: "🔑", permissions: "🛡️", services: "🖥️", invoices: "🧾", disconnect: "🔌" };
+    const icons: Record<string, string> = { docs: "📘", kb: "📗", products: "🛒", apps: "📦", games: "🎮", pricing: "💶", status: "📡", blog: "📰", help: "❓", connect: "🔑", permissions: "🛡️", services: "🖥️", invoices: "🧾", disconnect: "🔌" };
     const lines = Object.entries(s.helpCommands).map(([name, what]) => `${icons[name] ?? "•"} \`/${name}\` · ${what}`);
     return new Card()
         .header({ kicker: s.kickerHelp, title: s.helpTitle, lead: s.helpIntro, thumbnail: markUrl(siteUrl), thumbnailAlt: "VaultScope" })
@@ -116,7 +118,8 @@ export function helpReply(lang: Lang, siteUrl: string, statusPageUrl: string): V
         .buttons([
             { label: s.linkSite, url: sitePath(siteUrl, "/", lang) },
             { label: s.linkDashboard, url: `${siteUrl}/dashboard` },
-            { label: s.linkDocs, url: sitePath(siteUrl, "/docs", lang) },
+            { label: s.linkDocs, url: links.docsUrl },
+            { label: s.linkKb, url: links.kbUrl },
             { label: s.linkStatus, url: statusPageUrl },
         ])
         .footer()
@@ -177,7 +180,7 @@ export const help: Command = {
         .setDescriptionLocalizations({ de: "Was Vi kann" }),
     async execute(interaction, ctx) {
         const lang = langOf(interaction.locale);
-        const reply = helpReply(lang, ctx.links.siteUrl, ctx.links.statusPageUrl);
+        const reply = helpReply(lang, ctx.links);
         await interaction.reply({ components: reply.components, flags: [MessageFlags.IsComponentsV2, MessageFlags.Ephemeral] });
     },
 };

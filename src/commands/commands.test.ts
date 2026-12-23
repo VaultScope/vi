@@ -10,7 +10,7 @@ describe("command definitions", () => {
         const names = json.map((c) => c.name);
         expect(new Set(names).size).toBe(names.length);
         expect(names).toEqual([
-            "docs", "products", "apps", "games", "pricing", "status", "blog", "help",
+            "docs", "kb", "products", "apps", "games", "pricing", "status", "blog", "help",
             "connect", "permissions", "services", "invoices", "disconnect",
         ]);
         for (const c of json) {

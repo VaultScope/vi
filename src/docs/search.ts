@@ -1,140 +1,78 @@
-/**
- * Docs search over the storefront's docs index (https://vaultscope.de/docs-index.json, built
- * from VaultScope/src/pages/docs/docsNav.ts). The ranking is a port of `searchDocs()` in
- * VaultScope/src/pages/docs/search/docsIndex.ts: keep the two in step.
- */
-import type { Lang } from "../lib/i18n.js";
-
-export type Bi = { en: string; de?: string };
-
-export interface IndexSection {
-    id: string;
-    title: Bi;
-    content: Bi;
-}
-
-export interface IndexArticle {
-    id: string;
-    title: Bi;
-    category: Bi;
-    path: string;
-    description: Bi;
-    keywords: string[];
-    sections: IndexSection[];
-}
-
-export interface DocSection {
-    id: string;
-    title: string;
-    content: string;
-}
-
-export interface DocArticle {
-    id: string;
-    title: string;
-    category: string;
-    path: string;
-    description: string;
-    keywords: string[];
-    sections: DocSection[];
-}
+/** Search over the pages of one site. */
+import type { Article, Section } from "./page.js";
 
 export interface SearchMatch {
-    article: DocArticle;
-    matchedSection?: DocSection;
-    matchedField: "title" | "description" | "section-title" | "section-content" | "keyword";
-    matchSnippet: string;
+    article: Article;
+    section?: Section;
     score: number;
 }
 
-const pick = (b: Bi, lang: Lang) => (lang === "de" && b.de ? b.de : b.en);
+/** Words that say nothing about the topic. Ignored unless the query is only made of them. */
+const STOPWORDS = new Set("a an and are can do does for how i in is it my of on or the to what with".split(" "));
 
-export function resolve(a: IndexArticle, lang: Lang): DocArticle {
-    return {
-        id: a.id,
-        title: pick(a.title, lang),
-        category: pick(a.category, lang),
-        path: a.path,
-        description: pick(a.description, lang),
-        keywords: a.keywords,
-        sections: a.sections.map((s) => ({ id: s.id, title: pick(s.title, lang), content: pick(s.content, lang) })),
-    };
+const words = (s: string): string[] => s.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
+
+/** Matches the start of a word, so "mod" finds "mods" but "on" does not find "version". */
+function has(text: readonly string[], term: string): boolean {
+    return text.some((w) => w.startsWith(term));
 }
 
-/** Searches titles, descriptions, keywords and sections in both languages; results use `lang`. */
-export function searchDocs(index: readonly IndexArticle[], query: string, lang: Lang = "en"): SearchMatch[] {
-    const q = query.trim().toLowerCase();
-    if (!q) return [];
-    const terms = q.split(/\s+/).filter(Boolean);
-    const has = (b: Bi, t: string) => b.en.toLowerCase().includes(t) || (b.de ?? "").toLowerCase().includes(t);
+function termsOf(query: string): string[] {
+    const all = words(query);
+    const useful = all.filter((w) => !STOPWORDS.has(w));
+    // "mods" should also find "mod".
+    return (useful.length ? useful : all).map((w) => (w.length > 3 && w.endsWith("s") && !w.endsWith("ss") ? w.slice(0, -1) : w));
+}
+
+/** Best matches first. A page must match at least half of the words in the query. */
+export function search(index: readonly Article[], query: string): SearchMatch[] {
+    const terms = termsOf(query);
+    if (!terms.length) return [];
+    const phrase = words(query).join(" ");
     const results: SearchMatch[] = [];
 
-    for (const raw of index) {
-        const article = resolve(raw, lang);
-        let score = 0;
-        let matchedField: SearchMatch["matchedField"] = "description";
-        let snippet = article.description;
-        let bestSection: DocSection | undefined;
+    for (const article of index) {
+        const title = words(article.title);
+        const path = words(article.path);
+        const name = words(article.path.slice(article.path.lastIndexOf("/") + 1));
+        const category = words(article.category);
+        const description = words(article.description);
+        const sections = article.sections.map((s) => ({ section: s, title: words(s.title), content: words(s.content), score: 0 }));
 
-        if (terms.every((t) => has(raw.title, t))) score += 100;
-        else if (terms.some((t) => has(raw.title, t))) score += 50;
-        if (score > 0) matchedField = "title";
-
-        const kw = raw.keywords.filter((k) => terms.some((t) => k.includes(t)));
-        if (raw.keywords.some((k) => k === q || (terms.length > 1 && k.includes(q)))) score += 80;
-        if (kw.length) {
-            score += 30 * kw.length;
-            if (matchedField !== "title") matchedField = "keyword";
-        }
-
-        if (terms.some((t) => has(raw.description, t))) score += 25;
-
-        raw.sections.forEach((sec, i) => {
-            const resolved = article.sections[i]!;
-            if (terms.some((t) => has(sec.title, t))) {
-                score += 40;
-                if (!bestSection || matchedField !== "section-title") {
-                    bestSection = resolved;
-                    matchedField = "section-title";
-                    snippet = resolved.content;
-                }
-            } else if (terms.some((t) => has(sec.content, t))) {
-                score += 20;
-                if (!bestSection) {
-                    bestSection = resolved;
-                    if (matchedField !== "title") matchedField = "section-content";
-                    snippet = resolved.content;
-                }
+        let score = title.join(" ").includes(phrase) ? 20 : 0;
+        // The page is named after the query: /general/backups for "backup".
+        if (name.join(" ").startsWith(phrase)) score += 20;
+        let matched = 0;
+        for (const term of terms) {
+            let points = 0;
+            if (has(title, term)) points += 10;
+            if (has(path, term)) points += 6;
+            if (has(name, term)) points += 4;
+            if (has(category, term)) points += 4;
+            if (has(description, term)) points += 3;
+            let inSections = 0;
+            for (const s of sections) {
+                const p = has(s.title, term) ? 5 : has(s.content, term) ? 1 : 0;
+                s.score += p;
+                inSections = Math.max(inSections, p);
             }
-        });
-
-        if (score > 0) {
-            results.push({ article, ...(bestSection ? { matchedSection: bestSection } : {}), matchedField, matchSnippet: snippet, score });
+            points += inSections;
+            if (points) matched++;
+            score += points;
         }
+        if (matched * 2 < terms.length) continue;
+        const best = sections.reduce<(typeof sections)[number] | undefined>((a, b) => (b.score > (a?.score ?? 0) ? b : a), undefined);
+        results.push({ article, section: best?.section, score: score * (matched / terms.length) ** 2 });
     }
-
     return results.sort((a, b) => b.score - a.score);
 }
 
-/** Exact page for a query: an autocomplete pick (the path) or a full title in either language. */
-export function findExact(index: readonly IndexArticle[], query: string): IndexArticle | undefined {
+/** A page picked by its path, its URL or its full title. */
+export function findExact(index: readonly Article[], query: string): Article | undefined {
     const q = query.trim().toLowerCase();
     if (!q) return undefined;
-    const path = q.replace(/^https?:\/\/[^/]+/, "").replace(/^\/de(?=\/docs)/, "").replace(/[#?].*$/, "").replace(/\/+$/, "");
-    return (
-        index.find((a) => a.path.toLowerCase() === path) ??
-        index.find((a) => a.title.en.toLowerCase() === q || (a.title.de ?? "").toLowerCase() === q)
-    );
-}
-
-/**
- * The page's summary. Pages without their own summary fall back to the label in the index,
- * so use the section texts instead when the description only repeats the title.
- */
-export function summaryOf(a: DocArticle): string {
-    if (a.description.trim().toLowerCase() !== a.title.trim().toLowerCase()) return a.description;
-    const fromSections = a.sections.map((s) => s.content).filter(Boolean).join(" ");
-    return fromSections || a.description;
+    const path = q.replace(/^https?:\/\/[^/]+/, "").replace(/[#?].*$/, "").replace(/\/+$/, "");
+    return index.find((a) => a.path.toLowerCase() === path) ?? index.find((a) => a.title.toLowerCase() === q);
 }
 
 export interface Choice {
@@ -142,51 +80,11 @@ export interface Choice {
     value: string;
 }
 
-/**
- * Autocomplete choices (max 25, names max 100 chars): ranked search results, or the
- * pages in navigation order when nothing is typed yet.
- */
-export function autocompleteChoices(index: readonly IndexArticle[], query: string, lang: Lang): Choice[] {
-    const articles = query.trim()
-        ? searchDocs(index, query, lang).map((m) => m.article)
-        : index.map((a) => resolve(a, lang));
-    return articles.slice(0, 25).map((a) => ({ name: choiceName(`${a.category} › ${a.title}`), value: a.path.slice(0, 100) }));
-}
-
-function choiceName(s: string): string {
-    return s.length <= 100 ? s : `${s.slice(0, 99)}…`;
-}
-
-/** Light shape check for the downloaded index; drops malformed entries. */
-export function parseIndex(raw: unknown): IndexArticle[] {
-    const list = Array.isArray(raw) ? raw : (raw as { articles?: unknown } | null)?.articles;
-    if (!Array.isArray(list)) throw new Error("docs index has no articles");
-    const bi = (v: unknown): Bi | undefined => {
-        if (typeof v === "string") return { en: v };
-        const o = v as { en?: unknown; de?: unknown } | null;
-        if (!o || typeof o.en !== "string") return undefined;
-        return typeof o.de === "string" ? { en: o.en, de: o.de } : { en: o.en };
-    };
-    const out: IndexArticle[] = [];
-    for (const item of list as Array<Record<string, unknown>>) {
-        const title = bi(item?.title);
-        const path = item?.path;
-        if (!title || typeof path !== "string" || !path.startsWith("/docs")) continue;
-        const sections = Array.isArray(item.sections) ? (item.sections as Array<Record<string, unknown>>) : [];
-        out.push({
-            id: typeof item.id === "string" ? item.id : path,
-            title,
-            category: bi(item.category) ?? { en: "Docs" },
-            path,
-            description: bi(item.description) ?? title,
-            keywords: Array.isArray(item.keywords) ? item.keywords.filter((k): k is string => typeof k === "string") : [],
-            sections: sections.flatMap((s) => {
-                const st = bi(s?.title);
-                const sc = bi(s?.content) ?? { en: "" };
-                return st && typeof s.id === "string" ? [{ id: s.id, title: st, content: sc }] : [];
-            }),
-        });
-    }
-    if (out.length === 0) throw new Error("docs index is empty");
-    return out;
+/** Autocomplete choices (max 25, names max 100 chars): search results, or the pages in sitemap order. */
+export function autocompleteChoices(index: readonly Article[], query: string): Choice[] {
+    const articles = query.trim() ? search(index, query).map((m) => m.article) : index;
+    return articles.slice(0, 25).map((a) => {
+        const name = a.category ? `${a.category} › ${a.title}` : a.title;
+        return { name: name.length <= 100 ? name : `${name.slice(0, 99)}…`, value: a.path.slice(0, 100) };
+    });
 }

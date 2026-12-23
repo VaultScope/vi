@@ -123,10 +123,9 @@ describe("config", () => {
         expect(c.VAULTSCOPE_API_URL).toBe("https://api.vaultscope.de/api");
         expect(c.DISCORD_DEV_GUILD_ID).toBeUndefined();
         expect(c.PORT).toBe(3000);
-        expect(publicLinks(c).docsIndexUrl).toBe("https://example.test/docs-index.json");
-        expect(publicLinks(loadConfig({ ...base, DOCS_INDEX_URL: "http://localhost:5173/docs-index.json" })).docsIndexUrl).toBe(
-            "http://localhost:5173/docs-index.json",
-        );
+        expect(publicLinks(c).docsUrl).toBe("https://docs.vaultscope.de");
+        expect(publicLinks(c).kbUrl).toBe("https://kb.vaultscope.de");
+        expect(publicLinks(loadConfig({ ...base, KB_URL: "http://localhost:4001/" })).kbUrl).toBe("http://localhost:4001");
     });
 
     it("lists every problem", () => {

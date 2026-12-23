@@ -2,13 +2,13 @@ import { readFileSync } from "node:fs";
 import { MessageFlags } from "discord.js";
 import { describe, expect, it } from "vitest";
 
-import { parseIndex } from "../docs/search.js";
+import { parsePage } from "../docs/page.js";
 import { CATEGORY_ORDER } from "../lib/catalog.js";
 import type { Lang } from "../lib/i18n.js";
 import { allText, countComponents, toJson, type V2Reply } from "../lib/layout.js";
 import { absoluteUrl, summarizeStatus, type BlogPost, type OcdApp, type Product } from "../lib/vaultscope.js";
 import { appReply } from "./apps.js";
-import { docsReply } from "./docs.js";
+import { searchReply } from "./docs.js";
 import { gameIcon, gameReply } from "./games.js";
 import { blogReply, helpReply, pricingReply, statusReply } from "./info.js";
 import { productsReply } from "./products.js";
@@ -21,15 +21,18 @@ const games = fixture<OcdApp[]>("api-ocd-games.json");
 const API = "https://api.vaultscope.de/api";
 const posts = fixture<BlogPost[]>("api-blog.json").map((p) => ({ ...p, image_url: absoluteUrl(p.image_url, API) }));
 const status = summarizeStatus(fixture("kuma-page.json"), fixture("kuma-heartbeat.json"));
-const docs = parseIndex(fixture("docs-index.json"));
+const page = (name: string, path: string) => parsePage(readFileSync(new URL(`../test/fixtures/${name}`, import.meta.url), "utf8"), path)!;
+const docs = [page("docs-api-keys.html", "/api/keys"), page("kb-satisfactory-mods.html", "/satisfactory/mods")];
 const SITE = "https://vaultscope.de";
+const SITES = { baseUrl: "https://kb.vaultscope.de", siteUrl: SITE };
 const STATUS = "https://status.vaultscope.de/status/vs";
 
 function everyReply(lang: Lang): Array<[string, V2Reply]> {
     return [
-        ["docs exact", docsReply(docs, "/docs/getting-started/security", lang, SITE)],
-        ["docs search", docsReply(docs, "ocd", lang, SITE)],
-        ["docs none", docsReply(docs, "zzzz", lang, SITE)],
+        ["docs exact", searchReply("docs", docs, "/api/keys", lang, SITES)],
+        ["docs search", searchReply("docs", docs, "mods", lang, SITES)],
+        ["kb search", searchReply("kb", docs, "satisfactory mods", lang, SITES)],
+        ["kb none", searchReply("kb", docs, "zzzz", lang, SITES)],
         ["products", productsReply(products, null, lang, SITE)],
         ...CATEGORY_ORDER.map((c): [string, V2Reply] => [`products ${c}`, productsReply(products, c, lang, SITE)]),
         ...apps.map((a): [string, V2Reply] => [`app ${a.slug}`, appReply(apps, products, a.slug, lang, SITE)]),
@@ -41,7 +44,7 @@ function everyReply(lang: Lang): Array<[string, V2Reply]> {
         ["status api down", statusReply(status, false, lang, STATUS)],
         ["blog", blogReply(posts, lang, SITE)],
         ["blog empty", blogReply([], lang, SITE)],
-        ["help", helpReply(lang, SITE, STATUS)],
+        ["help", helpReply(lang, { siteUrl: SITE, statusPageUrl: STATUS, docsUrl: "https://docs.vaultscope.de", kbUrl: "https://kb.vaultscope.de" })],
     ];
 }
 

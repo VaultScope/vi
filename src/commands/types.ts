@@ -8,13 +8,14 @@ import type {
 
 import type { Account } from "../account/index.js";
 import type { PublicLinks } from "../config.js";
-import type { DocsIndex } from "../docs/index.js";
+import type { SiteIndex } from "../docs/index.js";
 import type { VaultScopePublic } from "../lib/vaultscope.js";
 
 export interface Context {
     links: PublicLinks;
     api: VaultScopePublic;
-    docs: DocsIndex;
+    docs: SiteIndex;
+    kb: SiteIndex;
     /** Account features; undefined when VI_KEYRING is not configured. */
     account?: Account;
 }

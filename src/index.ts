@@ -13,7 +13,7 @@ import { KeyStore } from "./account/store.js";
 import { COMMANDS_BY_NAME } from "./commands/index.js";
 import { commandOfCustomId, type Context } from "./commands/types.js";
 import { loadConfig, publicLinks } from "./config.js";
-import { DocsIndex } from "./docs/index.js";
+import { SiteIndex } from "./docs/index.js";
 import { WARN_COLOR } from "./lib/embeds.js";
 import { langOf, t } from "./lib/i18n.js";
 import { notice } from "./lib/layout.js";
@@ -27,7 +27,8 @@ const links = publicLinks(config);
 const ctx: Context = {
     links,
     api: new VaultScopePublic(links.apiUrl, links.statusPageUrl, {}, links.blogApiUrl),
-    docs: new DocsIndex(links.docsIndexUrl),
+    docs: new SiteIndex(links.docsUrl),
+    kb: new SiteIndex(links.kbUrl),
     account: config.VI_KEYRING
         ? new Account(new KeyStore(join(config.DATA_DIR, "vi.sqlite"), parseKeyring(config.VI_KEYRING)), new AccountApi(links.apiUrl))
         : undefined,
@@ -91,10 +92,11 @@ app.get("/health", (c) => {
 const server = serve({ fetch: app.fetch, port: config.PORT, hostname: "0.0.0.0" });
 log.info(`Health endpoint on :${config.PORT}/health`);
 
-void ctx.docs.warm();
-// Refresh the docs index hourly so new pages appear without a restart.
-const docsTimer = setInterval(() => void ctx.docs.warm(), 60 * 60_000);
-docsTimer.unref();
+const warmSites = () => void Promise.all([ctx.docs.warm(), ctx.kb.warm()]);
+warmSites();
+// Refresh hourly so new and changed pages appear without a restart.
+const siteTimer = setInterval(warmSites, 60 * 60_000);
+siteTimer.unref();
 
 client.login(config.DISCORD_TOKEN).catch((error: unknown) => {
     log.error("Discord login failed", error);
@@ -103,7 +105,7 @@ client.login(config.DISCORD_TOKEN).catch((error: unknown) => {
 
 function shutdown(signal: string): void {
     log.info(`${signal} received, shutting down`);
-    clearInterval(docsTimer);
+    clearInterval(siteTimer);
     server.close();
     ctx.account?.store.close();
     void client.destroy().finally(() => process.exit(0));
