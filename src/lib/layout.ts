@@ -159,10 +159,10 @@ export class Card {
         return this;
     }
 
-    buttons(links: Link[]): this {
-        if (links.length) {
-            this.container.addActionRowComponents(new ActionRowBuilder<ButtonBuilder>().addComponents(links.slice(0, 5).map(linkButton)));
-        }
+    /** A row of up to 5 buttons: links first, then interactive ones. */
+    buttons(links: Link[], actions: Action[] = []): this {
+        const all = [...links.map(linkButton), ...actions.map(actionButton)].slice(0, 5);
+        if (all.length) this.container.addActionRowComponents(new ActionRowBuilder<ButtonBuilder>().addComponents(all));
         return this;
     }
 
@@ -176,10 +176,7 @@ export class Card {
 
     /** A row of up to 5 interactive buttons. */
     actions(buttons: Action[]): this {
-        if (buttons.length) {
-            this.container.addActionRowComponents(new ActionRowBuilder<ButtonBuilder>().addComponents(buttons.slice(0, 5).map(actionButton)));
-        }
-        return this;
+        return this.buttons([], buttons);
     }
 
     footer(content = "VaultScope · Vi"): this {

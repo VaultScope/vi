@@ -83,6 +83,39 @@ export function isUuid(value: string): boolean {
     return UUID.test(value);
 }
 
+/**
+ * One request to VaultScope. Redirects are refused, so a key can't reach another host, and
+ * errors never name what was sent.
+ */
+export async function exchange(
+    fetchImpl: typeof fetch,
+    timeoutMs: number,
+    url: string,
+    init: RequestInit & { headers: Record<string, string> },
+): Promise<{ ok: boolean; status: number; text: string }> {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+        let response: Response;
+        let text: string;
+        try {
+            response = await fetchImpl(url, {
+                ...init,
+                headers: { Accept: "application/json", "User-Agent": USER_AGENT, ...init.headers },
+                redirect: "error",
+                signal: controller.signal,
+            });
+            text = await response.text();
+        } catch {
+            throw new AccountApiError(controller.signal.aborted ? "VaultScope API timed out" : "VaultScope API unreachable");
+        }
+        if (Buffer.byteLength(text, "utf8") > MAX_BYTES) throw new AccountApiError("response too large", response.status);
+        return { ok: response.ok, status: response.status, text };
+    } finally {
+        clearTimeout(timer);
+    }
+}
+
 export class AccountApi {
     private readonly baseUrl: string;
 
@@ -121,36 +154,16 @@ export class AccountApi {
 
     private async request<T>(method: "GET" | "POST", path: string, apiKey: string, body?: unknown): Promise<T> {
         if (!API_KEY_PATTERN.test(apiKey)) throw new AccountApiError("not a VaultScope API key", 401);
-        const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), this.timeoutMs);
+        const { ok, status, text } = await exchange(this.fetchImpl, this.timeoutMs, `${this.baseUrl}${path}`, {
+            method,
+            headers: { Authorization: `Bearer ${apiKey}`, ...(body !== undefined ? { "Content-Type": "application/json" } : {}) },
+            body: body !== undefined ? JSON.stringify(body) : undefined,
+        });
+        if (!ok) throw new AccountApiError(errorMessage(text, status), status);
         try {
-            let response: Response;
-            try {
-                response = await this.fetchImpl(`${this.baseUrl}${path}`, {
-                    method,
-                    headers: {
-                        Accept: "application/json",
-                        Authorization: `Bearer ${apiKey}`,
-                        "User-Agent": USER_AGENT,
-                        ...(body !== undefined ? { "Content-Type": "application/json" } : {}),
-                    },
-                    body: body !== undefined ? JSON.stringify(body) : undefined,
-                    redirect: "error",
-                    signal: controller.signal,
-                });
-            } catch {
-                throw new AccountApiError(controller.signal.aborted ? "VaultScope API timed out" : "VaultScope API unreachable");
-            }
-            const text = await response.text();
-            if (Buffer.byteLength(text, "utf8") > MAX_BYTES) throw new AccountApiError("response too large", response.status);
-            if (!response.ok) throw new AccountApiError(errorMessage(text, response.status), response.status);
-            try {
-                return (text ? JSON.parse(text) : {}) as T;
-            } catch {
-                throw new AccountApiError("invalid JSON from VaultScope API", response.status);
-            }
-        } finally {
-            clearTimeout(timer);
+            return (text ? JSON.parse(text) : {}) as T;
+        } catch {
+            throw new AccountApiError("invalid JSON from VaultScope API", status);
         }
     }
 }

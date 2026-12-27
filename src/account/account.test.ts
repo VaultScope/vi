@@ -18,6 +18,7 @@ import {
     extraPermissions,
     ids,
     invoicesReply,
+    linkReply,
     permissionsReply,
     powerActionsFor,
     serviceReply,
@@ -255,8 +256,11 @@ function everyReply(lang: Lang): Array<[string, V2Reply]> {
         ["connected", connectedReply(info, lang, SITE)],
         ["permissions", permissionsReply(info, 0, lang, SITE)],
         ["permissions none", permissionsReply({ ...info, permissions: [], expires_at: null }, 0, lang, SITE)],
-        ["disconnected", disconnectedReply(true, lang, SITE)],
-        ["nothing to disconnect", disconnectedReply(false, lang, SITE)],
+        ["link", linkReply(`${SITE}/dashboard/api?request=${"x".repeat(32)}`, 1_800_000_000_000, lang, SITE)],
+        ["connected by link", connectedReply({ ...info, name: "Vi", permissions: ["services:read"] }, lang, SITE, true)],
+        ["disconnected", disconnectedReply(true, false, lang, SITE)],
+        ["disconnected, access ended", disconnectedReply(true, true, lang, SITE)],
+        ["nothing to disconnect", disconnectedReply(false, false, lang, SITE)],
         ["services many", servicesListReply(many, lang, SITE)],
         ["services empty", servicesListReply([], lang, SITE)],
         ["service with power", serviceReply(service(1, { is_trial: true, trial_ends_at: "2027-01-01T00:00:00Z", cancel_at_period_end: true }), true, lang, SITE, "✅ note")],
@@ -266,6 +270,7 @@ function everyReply(lang: Lang): Array<[string, V2Reply]> {
         ["invoices", invoicesReply(invoices, lang, SITE)],
         ["invoices empty", invoicesReply([], lang, SITE)],
         ...failures.map((f): [string, V2Reply] => [`failure ${f.kind}`, failureReply(f, lang, SITE)]),
+        ["failure with a link", failureReply({ kind: "not-connected" }, lang, SITE, "link")],
     ];
 }
 

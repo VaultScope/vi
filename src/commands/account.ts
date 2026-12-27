@@ -1,7 +1,8 @@
 /**
  * Account commands, all private to the member: /connect, /permissions, /services,
- * /invoices, /disconnect. They use the member's own VaultScope API key; VAMOS enforces
- * its permissions. No tickets and no ordering.
+ * /invoices, /disconnect. They use the member's own VaultScope API key, which Vi gets
+ * through a link once they allow it, or which they enter; VAMOS enforces its permissions.
+ * No tickets and no ordering.
  */
 import {
     LabelBuilder,
@@ -23,12 +24,16 @@ import {
     confirmReply,
     connectedReply,
     disconnectedReply,
+    ids,
     invoicesReply,
+    linkReply,
     permissionsReply,
     powerActionsFor,
     serviceReply,
     servicesListReply,
+    type Connecting,
 } from "../account/replies.js";
+import type { Answer, AppSignIn } from "../account/signin.js";
 import { at } from "../account/text.js";
 import { langOf, t, type Lang } from "../lib/i18n.js";
 import type { V2Reply } from "../lib/layout.js";
@@ -47,17 +52,17 @@ async function send(interaction: Replyable, reply: V2Reply): Promise<void> {
     else await interaction.reply({ components: reply.components, flags: [...PRIVATE] });
 }
 
-export function failureReply(failure: AccountFailure, lang: Lang, siteUrl: string): V2Reply {
+export function failureReply(failure: AccountFailure, lang: Lang, siteUrl: string, connect: Connecting = "key"): V2Reply {
     const s = at(lang);
     switch (failure.kind) {
         case "not-connected":
-            return accountNotice(`🔑 ${s.notConnected}`, lang, siteUrl, { keyButtons: true });
+            return accountNotice(`🔑 ${s.notConnected}`, lang, siteUrl, { connect });
         case "key-gone":
-            return accountNotice(`🔑 ${s.keyGone}`, lang, siteUrl, { keyButtons: true });
+            return accountNotice(`🔑 ${s.keyGone}`, lang, siteUrl, { connect });
         case "key-unreadable":
-            return accountNotice(`🔑 ${s.keyUnreadable}`, lang, siteUrl, { keyButtons: true });
+            return accountNotice(`🔑 ${s.keyUnreadable}`, lang, siteUrl, { connect });
         case "mcp-only":
-            return accountNotice(`🔑 ${s.mcpOnly}`, lang, siteUrl, { keyButtons: true });
+            return accountNotice(`🔑 ${s.mcpOnly}`, lang, siteUrl, { connect });
         case "forbidden":
             return accountNotice(`🚫 ${s.forbidden(failure.permission)}`, lang, siteUrl);
         case "not-found":
@@ -82,11 +87,59 @@ async function guarded(interaction: Replyable, ctx: Context, fn: (account: Accou
     } catch (error) {
         if (!(error instanceof AccountFailureError)) throw error;
         if (error.failure.kind === "unreachable") log.warn(`Account call for ${interaction.user.id} failed`, error.failure.cause);
-        await send(interaction, failureReply(error.failure, lang, ctx.links.siteUrl));
+        await send(interaction, failureReply(error.failure, lang, ctx.links.siteUrl, waysOf(account)));
     }
 }
 
+const waysOf = (account: Account): Connecting => (account.signIn ? "link" : "key");
+
 // -- /connect ----------------------------------------------------------------------------
+
+/** Answers with a link to the dashboard, and again once the member said yes or no there. */
+async function offerLink(interaction: Replyable, ctx: Context, signIn: AppSignIn): Promise<void> {
+    await guarded(interaction, ctx, async (account, lang) => {
+        const { user } = interaction;
+        const site = ctx.links.siteUrl;
+        if (!account.allow(user.id)) throw new AccountFailureError({ kind: "slow-down" });
+        let question;
+        try {
+            question = await signIn.ask(user.id, user.username);
+        } catch (error) {
+            log.warn(`No link for ${user.id}`, error);
+            await send(interaction, accountNotice(`⚠️ ${at(lang).linkFailed}`, lang, site, { connect: "link" }));
+            return;
+        }
+        await send(interaction, linkReply(question.link, question.endsAt, lang, site));
+        // Discord lets Vi change this reply for 15 minutes; the link works for 10.
+        void question.answer
+            .then((answer) => afterLink(interaction, ctx, account, lang, answer))
+            .catch((error: unknown) => log.warn(`Telling ${user.id} how the link ended failed`, error));
+    });
+}
+
+async function afterLink(interaction: Replyable, ctx: Context, account: Account, lang: Lang, answer: Answer): Promise<void> {
+    const s = at(lang);
+    const site = ctx.links.siteUrl;
+    switch (answer.kind) {
+        case "allowed":
+            // Stored first: VaultScope hands the key out a single time.
+            account.connect(interaction.user.id, answer.apiKey);
+            log.info(`Member ${interaction.user.id} connected through a link`);
+            await guarded(interaction, ctx, async () => {
+                const info = await account.run(interaction.user.id, "-", (key) => account.api.keyInfo(key));
+                await send(interaction, connectedReply(info, lang, site, true));
+            });
+            return;
+        case "refused":
+            return send(interaction, accountNotice(`🚫 ${s.linkRefused}`, lang, site, { connect: "link" }));
+        case "expired":
+            return send(interaction, accountNotice(`⏳ ${s.linkExpired}`, lang, site, { connect: "link" }));
+        case "replaced":
+            return send(interaction, accountNotice(s.linkReplaced, lang, site));
+        case "stopped":
+            return; // What ended it has answered already.
+    }
+}
 
 export function connectModal(lang: Lang): ModalBuilder {
     const s = at(lang);
@@ -112,25 +165,42 @@ export function connectModal(lang: Lang): ModalBuilder {
 export const connect: Command = {
     data: new SlashCommandBuilder()
         .setName("connect")
-        .setDescription("Connect your VaultScope account with an API key (only you see the replies)")
-        .setDescriptionLocalizations({ de: "Dein VaultScope-Konto mit einem API-Schlüssel verbinden (nur du siehst die Antworten)" }),
+        .setDescription("Connect your VaultScope account (only you see the replies)")
+        .setDescriptionLocalizations({ de: "Dein VaultScope-Konto verbinden (nur du siehst die Antworten)" }),
     async execute(interaction, ctx) {
         const lang = langOf(interaction.locale);
         if (!ctx.account) {
             await send(interaction, accountNotice(at(lang).notEnabled, lang, ctx.links.siteUrl));
             return;
         }
+        if (ctx.account.signIn) {
+            await interaction.deferReply({ flags: MessageFlags.Ephemeral });
+            await offerLink(interaction, ctx, ctx.account.signIn);
+            return;
+        }
         // A modal keeps the key out of the chat and out of the command history.
         await interaction.showModal(connectModal(lang));
     },
+    async button(interaction, ctx) {
+        const signIn = ctx.account?.signIn;
+        if (interaction.customId === ids.link && signIn) {
+            await interaction.deferUpdate();
+            await offerLink(interaction, ctx, signIn);
+        } else if (interaction.customId === ids.key || interaction.customId === ids.link) {
+            await interaction.showModal(connectModal(langOf(interaction.locale)));
+        }
+    },
     async modal(interaction, ctx) {
-        await interaction.deferReply({ flags: MessageFlags.Ephemeral });
+        // Opened by a button, it answers in that button's message.
+        if (interaction.isFromMessage()) await interaction.deferUpdate();
+        else await interaction.deferReply({ flags: MessageFlags.Ephemeral });
         await guarded(interaction, ctx, async (account, lang) => {
             const s = at(lang);
             const site = ctx.links.siteUrl;
+            const connect = waysOf(account);
             const apiKey = interaction.fields.getTextInputValue(KEY_FIELD).trim();
             if (!API_KEY_PATTERN.test(apiKey)) {
-                await send(interaction, accountNotice(`🔑 ${s.badFormat}`, lang, site, { keyButtons: true }));
+                await send(interaction, accountNotice(`🔑 ${s.badFormat}`, lang, site, { connect }));
                 return;
             }
             let info;
@@ -138,21 +208,21 @@ export const connect: Command = {
                 info = await account.api.keyInfo(apiKey);
             } catch (error) {
                 if (error instanceof AccountApiError && error.invalidKey) {
-                    await send(interaction, accountNotice(`🔑 ${s.keyRejected}`, lang, site, { keyButtons: true }));
+                    await send(interaction, accountNotice(`🔑 ${s.keyRejected}`, lang, site, { connect }));
                     return;
                 }
                 if (error instanceof AccountApiError && error.forbidden) {
-                    await send(interaction, accountNotice(`🔑 ${s.mcpOnly}`, lang, site, { keyButtons: true }));
+                    await send(interaction, accountNotice(`🔑 ${s.mcpOnly}`, lang, site, { connect }));
                     return;
                 }
                 throw new AccountFailureError({ kind: "unreachable", cause: error });
             }
             if (info.auth_type !== "api_key" || !info.channels.includes("api")) {
-                await send(interaction, accountNotice(`🔑 ${s.mcpOnly}`, lang, site, { keyButtons: true }));
+                await send(interaction, accountNotice(`🔑 ${s.mcpOnly}`, lang, site, { connect }));
                 return;
             }
-            account.store.put(interaction.user.id, apiKey);
-            account.invalidate(interaction.user.id);
+            account.signIn?.stop(interaction.user.id);
+            account.connect(interaction.user.id, apiKey);
             log.info(`Member ${interaction.user.id} connected an API key`);
             await send(interaction, connectedReply(info, lang, site));
         });
@@ -181,13 +251,14 @@ export const permissions: Command = {
 export const disconnect: Command = {
     data: new SlashCommandBuilder()
         .setName("disconnect")
-        .setDescription("Remove your API key from Vi")
-        .setDescriptionLocalizations({ de: "Deinen API-Schlüssel aus Vi entfernen" }),
+        .setDescription("End Vi's access to your VaultScope account")
+        .setDescriptionLocalizations({ de: "Vi den Zugriff auf dein VaultScope-Konto entziehen" }),
     async execute(interaction, ctx) {
+        await interaction.deferReply({ flags: MessageFlags.Ephemeral });
         await guarded(interaction, ctx, async (account, lang) => {
-            const had = account.forget(interaction.user.id);
-            if (had) log.info(`Member ${interaction.user.id} disconnected their API key`);
-            await send(interaction, disconnectedReply(had, lang, ctx.links.siteUrl));
+            const { had, ended } = await account.disconnect(interaction.user.id);
+            if (had) log.info(`Member ${interaction.user.id} disconnected${ended ? ", and the access ended" : ""}`);
+            await send(interaction, disconnectedReply(had, ended, lang, ctx.links.siteUrl));
         });
     },
 };

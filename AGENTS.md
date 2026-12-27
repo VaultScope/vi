@@ -15,11 +15,11 @@
 - `src/commands/*`: one `Command` each (`data`, `execute`, optional `autocomplete`, `button`, `modal`). Buttons and modals use custom IDs `vi:<command>:...`; `commandOfCustomId()` routes them. Reply builders (`docsReply`, `productsReply`, …) are pure functions; test those. Add new commands to `src/commands/index.ts`.
 - `src/docs/*`: search for `/docs` (docs.vaultscope.de) and `/kb` (kb.vaultscope.de). `index.ts` (`SiteIndex`) lists pages from `sitemap.xml` and refreshes hourly, `page.ts` reads title, description and headings out of the page HTML, `search.ts` ranks. Both commands come from `searchCommand()` in `src/commands/docs.ts`.
 - `src/lib/vaultscope.ts`: public storefront API, Uptime Kuma status page and health check, each behind a `TtlCache` (`src/lib/cache.ts`; on failure it serves the stale value, with a 30 s back-off).
-- `src/account/*`: account commands' back end. `seal.ts` (hybrid ML-KEM-768 + X25519 → AES-256-GCM, record bound to the Discord user ID), `store.ts` (`node:sqlite`, sealed keys only), `api.ts` (calls with the member's `vs_live_` key, `redirect: "error"`), `index.ts` (`Account.run()`: per-member rate limit, error → `AccountFailure`), `replies.ts`, `text.ts` (EN/DE). Commands are in `src/commands/account.ts`.
+- `src/account/*`: account commands' back end. `seal.ts` (hybrid ML-KEM-768 + X25519 → AES-256-GCM, record bound to the Discord user ID), `store.ts` (`node:sqlite`, sealed keys only), `api.ts` (calls with the member's `vs_live_` key, `redirect: "error"`), `signin.ts` (`/connect` with a link: RFC 8628 against VAMOS `/api/oauth/{device,token,revoke}`, on when `VI_APP_SECRET` is set), `index.ts` (`Account.run()`: per-member rate limit, error → `AccountFailure`), `replies.ts`, `text.ts` (EN/DE). Commands are in `src/commands/account.ts`.
 - `src/lib/i18n.ts`: every reply text in EN and DE. German is used when `interaction.locale` starts with `de`, and links get the `/de` prefix.
 
 ## Invariants
-- Account features only through the member's own VaultScope API key; no other account access. No ticket or ordering commands.
+- Account features only through the member's own VaultScope API key; no other account access. With the link, VAMOS creates that key only after the member's yes in the dashboard; `VI_APP_SECRET` can only ask. No ticket or ordering commands.
 - Stored API keys are always sealed (`seal.ts`): post-quantum or elliptic-curve encryption only, never plaintext and never RSA. The plaintext key never goes into logs, custom IDs or replies.
 - Account replies are always ephemeral. VAMOS enforces key permissions; Vi checks `services:power` only to hide buttons.
 - A 401 from VAMOS means the key is revoked or expired: delete it (`Account.run()` does).

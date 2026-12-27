@@ -46,6 +46,16 @@ const schema = z.object({
         .trim()
         .optional()
         .transform((s) => (s ? s : undefined)),
+    /**
+     * Lets /connect answer with a link to the dashboard instead of asking for a key. The same
+     * value as VAMOS's VI_APP_SECRET. Without it members enter a key.
+     */
+    VI_APP_SECRET: z
+        .string()
+        .trim()
+        .optional()
+        .transform((s) => (s ? s : undefined))
+        .pipe(z.string().min(32, "must have at least 32 characters").optional()),
     /** Where Vi keeps its SQLite file (connected keys, sealed). */
     DATA_DIR: z.string().trim().min(1).default("./data"),
     PORT: z.coerce.number().int().min(1).max(65535).default(3000),

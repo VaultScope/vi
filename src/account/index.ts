@@ -4,6 +4,7 @@
  */
 import { AccountApi, AccountApiError, type AccountService } from "./api.js";
 import { SealError } from "./seal.js";
+import type { AppSignIn } from "./signin.js";
 import type { KeyStore } from "./store.js";
 
 /** Why an account call could not run; each maps to a reply. */
@@ -36,10 +37,12 @@ export class Account {
         readonly store: KeyStore,
         readonly api: AccountApi,
         private readonly now: () => number = Date.now,
+        /** Lets members connect with a link. Unset without VI_APP_SECRET: they enter a key. */
+        readonly signIn?: AppSignIn,
     ) {}
 
     /** Per-member limit so one person can't spend the bot's shared API rate limit. */
-    private allow(userId: string): boolean {
+    allow(userId: string): boolean {
         const t = this.now();
         const recent = (this.calls.get(userId) ?? []).filter((c) => t - c < WINDOW_MS);
         if (recent.length >= MAX_CALLS_PER_WINDOW) {
@@ -51,10 +54,39 @@ export class Account {
         return true;
     }
 
+    /** Stores a member's key in place of an older one. */
+    connect(userId: string, apiKey: string): void {
+        this.store.put(userId, apiKey);
+        this.invalidate(userId);
+    }
+
     /** Forgets a member's key and cached data. */
     forget(userId: string): boolean {
         this.servicesCache.delete(userId);
         return this.store.delete(userId);
+    }
+
+    /**
+     * Forgets a member's key and gives the access back if it came through a link.
+     * `ended` tells whether VaultScope no longer accepts the key.
+     */
+    async disconnect(userId: string): Promise<{ had: boolean; ended: boolean }> {
+        this.signIn?.stop(userId);
+        let apiKey: string | undefined;
+        try {
+            apiKey = this.store.get(userId)?.apiKey;
+        } catch (error) {
+            if (!(error instanceof SealError)) throw error;
+        }
+        const had = this.forget(userId);
+        if (!apiKey || !this.signIn) return { had, ended: false };
+        try {
+            await this.signIn.giveBack(apiKey);
+            await this.api.keyInfo(apiKey);
+            return { had, ended: false };
+        } catch (error) {
+            return { had, ended: error instanceof AccountApiError && error.invalidKey };
+        }
     }
 
     connectedAt(userId: string): number | undefined {

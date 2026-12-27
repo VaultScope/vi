@@ -20,17 +20,19 @@ These commands read public data only: the storefront API, the two sites above an
 
 ### Account commands
 
-Members can connect their own VaultScope API key. Every reply below is visible only to that member.
+Members can connect their own VaultScope account. Every reply below is visible only to that member.
 
 | Command | What it does | Key permission |
 |---|---|---|
-| `/connect` | Opens a private form for the API key, checks it with VaultScope and stores it encrypted | any (the key needs the **API** channel) |
+| `/connect` | Answers with a private link to the dashboard. There the member sees which Discord account asks for what, and allows or refuses it. A member can also enter an API key they made themselves | any (a key that is entered needs the **API** channel) |
 | `/permissions` | Shows the key's name, channels, expiry, what Vi can do with it, and every permission it has | any |
 | `/services [service]` | Your services with status, IP and renewal date; one service with the power buttons the dashboard offers for its type: **Start / Restart / Stop / Kill** for OCD apps and game servers, **Start / Restart / Stop** for VPS and dedicated servers, none for SFTP storage (restart, stop and kill ask for confirmation) | `services:read`, buttons need `services:power` |
 | `/invoices` | Your latest invoices and the open amount | `billing:read` |
-| `/disconnect` | Deletes Vi's copy of the key (revoke the key itself under Dashboard → API keys) | none |
+| `/disconnect` | Deletes Vi's key. An access that came through the link ends at VaultScope too; a key the member made keeps working until they delete it under Dashboard → API keys | none |
 
 There are no ticket or ordering commands. VAMOS enforces each key's permissions on every request; Vi also warns when a key has more permissions than it needs (`services:read`, `services:power`, `billing:read`). Members create keys at [vaultscope.de/dashboard/api](https://vaultscope.de/dashboard/api).
+
+**How the link works.** It needs `VI_APP_SECRET`, the same value in Vi and in VAMOS (32 characters or more, e.g. `openssl rand -hex 32`). `/connect` asks VAMOS for a link (OAuth device authorization, RFC 8628, `POST /api/oauth/device`) and then asks every five seconds whether the member has answered, for up to ten minutes. VAMOS creates a key only after the member's yes, with no more permissions than Vi asked for, and hands it out once. The secret only lets Vi ask; it opens no account. Without `VI_APP_SECRET`, or when VAMOS gives no link, members enter a key.
 
 **How keys are stored.** Each key is encrypted with a hybrid post-quantum scheme: a fresh AES-256-GCM key per record, derived (HKDF-SHA-256) from an **ML-KEM-768** (NIST FIPS 203) shared secret and an ephemeral **X25519** exchange, so an attacker has to break both. The record is bound to the member's Discord user ID, so it cannot be moved to another member. Only the sealed record is written to `DATA_DIR/vi.sqlite`; the private keys come from `VI_KEYRING`. Keep `VI_KEYRING` out of the data volume and out of git: the data file alone is useless without it. Replacing the keyring makes every stored key unreadable, and members have to `/connect` again. If VaultScope stops accepting a key (revoked or expired), Vi deletes it.
 
@@ -93,6 +95,7 @@ npm run build      # compile to dist/
 | `DOCS_URL` | `https://docs.vaultscope.de` | Site `/docs` searches, e.g. `http://localhost:4000` |
 | `KB_URL` | `https://kb.vaultscope.de` | Site `/kb` searches, e.g. `http://localhost:4001` |
 | `VI_KEYRING` | unset | Keyring for stored API keys (`npm run keygen`). Unset: account commands reply that they are not set up |
+| `VI_APP_SECRET` | unset | Lets `/connect` answer with a link; the same value as VAMOS's `VI_APP_SECRET`. Unset: members enter an API key |
 | `DATA_DIR` | `./data` (Docker: `/app/data`) | Where `vi.sqlite` with the sealed keys lives |
 | `PORT` | `3000` | `GET /health` for the container healthcheck |
 | `LOG_LEVEL` | `info` | `debug`, `info`, `warn`, `error` |

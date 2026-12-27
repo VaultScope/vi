@@ -12,8 +12,12 @@ const STATUS_ICON: Record<string, string> = { running: "🟢", suspended: "🟠"
 const POWER_ICON: Record<PowerAction, string> = { start: "▶️", restart: "🔄", stop: "⏹️", kill: "⚡" };
 const INVOICE_ICON: Record<string, string> = { pending: "🟡", overdue: "🔴", paid: "🟢", void: "⚪" };
 
-/** Custom IDs of the /services buttons. */
+/** Custom IDs of the buttons. */
 export const ids = {
+    /** Get a (new) link to connect with. */
+    link: "vi:connect:link",
+    /** Open the form for an API key. */
+    key: "vi:connect:key",
     list: "vi:services:list",
     show: (id: string) => `vi:services:show:${id}`,
     ask: (action: PowerAction, id: string) => `vi:services:ask:${action}:${id}`,
@@ -28,11 +32,31 @@ function keyLinks(lang: Lang, siteUrl: string): Link[] {
     ];
 }
 
-/** A short account notice; `keyButtons` adds links to create a key and to the API key docs. */
-export function accountNotice(message: string, lang: Lang, siteUrl: string, opts: { color?: number; keyButtons?: boolean } = {}): V2Reply {
-    return new Card(opts.color ?? WARN_COLOR)
-        .text(message)
-        .buttons(opts.keyButtons ? keyLinks(lang, siteUrl) : [])
+/** How a member can connect: with a link, or with a key they make in the dashboard. */
+export type Connecting = "link" | "key";
+
+/** A short account notice; `connect` adds the buttons a member needs to connect. */
+export function accountNotice(message: string, lang: Lang, siteUrl: string, opts: { color?: number; connect?: Connecting } = {}): V2Reply {
+    const s = at(lang);
+    const card = new Card(opts.color ?? WARN_COLOR).text(message);
+    if (opts.connect === "link") {
+        card.actions([
+            { id: ids.link, label: s.getLink, emoji: "🔗", style: "primary" },
+            { id: ids.key, label: s.enterKey, emoji: "🔑" },
+        ]);
+    }
+    return card.buttons(opts.connect === "key" ? keyLinks(lang, siteUrl) : []).done();
+}
+
+/** The answer to /connect: the link to the page where the member says yes or no. */
+export function linkReply(link: string, endsAt: number, lang: Lang, siteUrl: string): V2Reply {
+    const s = at(lang);
+    return new Card()
+        .header({ kicker: s.kicker, title: s.linkTitle, lead: s.linkLead, thumbnail: markUrl(siteUrl), thumbnailAlt: "VaultScope" })
+        .divider()
+        .text(`**${s.linkAsks}**\n${[s.canServices, s.canPower, s.canInvoices].map((it) => `- ${it}`).join("\n")}`)
+        .buttons([{ label: s.openLink, url: link, emoji: "🔗" }], [{ id: ids.key, label: s.enterKey, emoji: "🔑" }])
+        .footer(s.linkEnds(Math.floor(endsAt / 1000)))
         .done();
 }
 
@@ -65,14 +89,15 @@ export function extraPermissions(info: KeyInfo): string[] {
     return info.permissions.filter((p) => !(VI_PERMISSIONS as readonly string[]).includes(p));
 }
 
-export function connectedReply(info: KeyInfo, lang: Lang, siteUrl: string): V2Reply {
+/** `byLink`: the member never saw the key, so what they hear about is the access. */
+export function connectedReply(info: KeyInfo, lang: Lang, siteUrl: string, byLink = false): V2Reply {
     const s = at(lang);
     const extra = extraPermissions(info);
     const card = new Card(OK_COLOR)
         .header({
             kicker: s.kicker,
-            title: s.connectedTitle(escapeMd(info.name ?? "API key")),
-            lead: s.connectedLead,
+            title: byLink ? s.linkedTitle : s.connectedTitle(escapeMd(info.name ?? "API key")),
+            lead: byLink ? s.linkedLead : s.connectedLead,
             thumbnail: markUrl(siteUrl),
             thumbnailAlt: "VaultScope",
         })
@@ -81,8 +106,8 @@ export function connectedReply(info: KeyInfo, lang: Lang, siteUrl: string): V2Re
     if (extra.length) card.text(`⚠️ ${s.extraPerms}\n${permList(extra, lang)}`);
     return card
         .divider()
-        .buttons([{ label: s.manageKeys, url: `${siteUrl}/dashboard/api`, emoji: "🔑" }])
-        .footer(s.neverShare)
+        .buttons([{ label: byLink ? s.manageAccess : s.manageKeys, url: `${siteUrl}/dashboard/api`, emoji: "🔑" }])
+        .footer(byLink ? s.linkedEnds : s.neverShare)
         .done();
 }
 
@@ -113,11 +138,12 @@ export function permissionsReply(info: KeyInfo, connectedAt: number, lang: Lang,
         .done();
 }
 
-export function disconnectedReply(hadKey: boolean, lang: Lang, siteUrl: string): V2Reply {
+/** `ended`: VaultScope no longer accepts the key either. */
+export function disconnectedReply(hadKey: boolean, ended: boolean, lang: Lang, siteUrl: string): V2Reply {
     const s = at(lang);
     if (!hadKey) return accountNotice(s.nothingToDisconnect, lang, siteUrl, { color: BRAND_COLOR });
     return new Card(BRAND_COLOR)
-        .header({ kicker: s.kicker, title: s.disconnectedTitle, lead: s.disconnected })
+        .header({ kicker: s.kicker, title: s.disconnectedTitle, lead: ended ? s.accessEnded : s.disconnected })
         .buttons([{ label: s.manageKeys, url: `${siteUrl}/dashboard/api`, emoji: "🔑" }])
         .done();
 }

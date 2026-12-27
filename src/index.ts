@@ -10,6 +10,7 @@ import { join } from "node:path";
 import { Account } from "./account/index.js";
 import { AccountApi } from "./account/api.js";
 import { parseKeyring } from "./account/seal.js";
+import { AppSignIn } from "./account/signin.js";
 import { KeyStore } from "./account/store.js";
 import { COMMANDS, COMMANDS_BY_NAME } from "./commands/index.js";
 import { commandOfCustomId, type Context } from "./commands/types.js";
@@ -40,11 +41,18 @@ const ctx: Context = {
     docs: new SiteIndex(links.docsUrl),
     kb: new SiteIndex(links.kbUrl),
     account: config.VI_KEYRING
-        ? new Account(new KeyStore(join(config.DATA_DIR, "vi.sqlite"), parseKeyring(config.VI_KEYRING)), new AccountApi(links.apiUrl))
+        ? new Account(
+              new KeyStore(join(config.DATA_DIR, "vi.sqlite"), parseKeyring(config.VI_KEYRING)),
+              new AccountApi(links.apiUrl),
+              Date.now,
+              config.VI_APP_SECRET ? new AppSignIn(links.apiUrl, config.VI_APP_SECRET) : undefined,
+          )
         : undefined,
 };
-if (ctx.account) log.info(`Account commands enabled (keys sealed with ML-KEM-768 + X25519), ${ctx.account.store.count()} connected key(s) in ${config.DATA_DIR}`);
-else log.warn("VI_KEYRING is not set: account commands will reply that they are not set up");
+if (ctx.account) {
+    log.info(`Account commands enabled (keys sealed with ML-KEM-768 + X25519), ${ctx.account.store.count()} connected key(s) in ${config.DATA_DIR}`);
+    log.info(ctx.account.signIn ? "/connect answers with a link to the dashboard" : "VI_APP_SECRET is not set: /connect asks for an API key");
+} else log.warn("VI_KEYRING is not set: account commands will reply that they are not set up");
 
 // Only the Guilds intent: slash commands need no message content or member data.
 const client = new Client({ intents: [GatewayIntentBits.Guilds] });
